@@ -1,0 +1,226 @@
+{
+  "source_commit": "effd0c2ae51fdc84e8bc2327a0583eb0ee57e96e70ab4956545aaaa261103bf2",
+  "run_id": 52287580643,
+  "job_id": 161702829906,
+  "scope": "one controlled fixture app; authoring footprint and observed execution, not a performance or market claim",
+  "sourceLines": {
+    "baseline": 175,
+    "sdkRunner": 53,
+    "sdkAdapter": 192
+  },
+  "results": [
+    {
+      "mode": "healthy",
+      "baseline": {
+        "exit": 0,
+        "verdict": "PASS",
+        "code": null,
+        "elapsedMs": 1282
+      },
+      "sdk": {
+        "exit": 0,
+        "verdict": "PASS",
+        "requiredCode": null,
+        "elapsedMs": 1344,
+        "environment": {
+          "node": "v22.24.0",
+          "playwright": "1.66.0",
+          "browser": "160.0.8195.19",
+          "platform": "linux"
+        },
+        "stages": [
+          {
+            "name": "validate",
+            "status": "PASS"
+          },
+          {
+            "name": "source-pristine",
+            "status": "PASS"
+          },
+          {
+            "name": "seed",
+            "status": "PASS"
+          },
+          {
+            "name": "source-before",
+            "status": "PASS"
+          },
+          {
+            "name": "export",
+            "status": "PASS"
+          },
+          {
+            "name": "target-pristine",
+            "status": "PASS"
+          },
+          {
+            "name": "import",
+            "status": "PASS"
+          },
+          {
+            "name": "target-after",
+            "status": "PASS"
+          },
+          {
+            "name": "target-reload",
+            "status": "PASS"
+          },
+          {
+            "name": "source-after",
+            "status": "PASS"
+          },
+          {
+            "name": "artifact-integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "cleanup",
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "mode": "drop-record",
+      "baseline": {
+        "exit": 1,
+        "verdict": "FAIL",
+        "code": "RECORDS_DIFFER",
+        "elapsedMs": 1245
+      },
+      "sdk": {
+        "exit": 1,
+        "verdict": "FAIL",
+        "requiredCode": "MISSING_RECORD",
+        "elapsedMs": 1355,
+        "environment": {
+          "node": "v22.24.0",
+          "playwright": "1.66.0",
+          "browser": "160.0.8195.19",
+          "platform": "linux"
+        },
+        "stages": [
+          {
+            "name": "validate",
+            "status": "PASS"
+          },
+          {
+            "name": "source-pristine",
+            "status": "PASS"
+          },
+          {
+            "name": "seed",
+            "status": "PASS"
+          },
+          {
+            "name": "source-before",
+            "status": "PASS"
+          },
+          {
+            "name": "export",
+            "status": "PASS"
+          },
+          {
+            "name": "target-pristine",
+            "status": "PASS"
+          },
+          {
+            "name": "import",
+            "status": "PASS"
+          },
+          {
+            "name": "target-after",
+            "status": "FAIL"
+          },
+          {
+            "name": "target-reload",
+            "status": "FAIL"
+          },
+          {
+            "name": "source-after",
+            "status": "PASS"
+          },
+          {
+            "name": "artifact-integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "cleanup",
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "mode": "corrupt-attachment",
+      "baseline": {
+        "exit": 1,
+        "verdict": "FAIL",
+        "code": "ATTACHMENT_HASH_DIFFERS",
+        "elapsedMs": 1247
+      },
+      "sdk": {
+        "exit": 1,
+        "verdict": "FAIL",
+        "requiredCode": "ATTACHMENT_MISMATCH",
+        "elapsedMs": 1353,
+        "environment": {
+          "node": "v22.24.0",
+          "playwright": "1.66.0",
+          "browser": "160.0.8195.19",
+          "platform": "linux"
+        },
+        "stages": [
+          {
+            "name": "validate",
+            "status": "PASS"
+          },
+          {
+            "name": "source-pristine",
+            "status": "PASS"
+          },
+          {
+            "name": "seed",
+            "status": "PASS"
+          },
+          {
+            "name": "source-before",
+            "status": "PASS"
+          },
+          {
+            "name": "export",
+            "status": "PASS"
+          },
+          {
+            "name": "target-pristine",
+            "status": "PASS"
+          },
+          {
+            "name": "import",
+            "status": "PASS"
+          },
+          {
+            "name": "target-after",
+            "status": "FAIL"
+          },
+          {
+            "name": "target-reload",
+            "status": "FAIL"
+          },
+          {
+            "name": "source-after",
+            "status": "PASS"
+          },
+          {
+            "name": "artifact-integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "cleanup",
+            "status": "PASS"
+          }
+        ]
+      }
+    }
+  ]
+}
