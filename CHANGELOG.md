@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-alpha.7 — preserve duplicate-conflict evidence
+
+- Report the field or attachment mismatch when any validly observed duplicate copy differs from its expected identity, independent of whether that copy was first.
+- Keep duplicate counts, one mismatch per expected identity, redaction, bounds and confirmed FAIL semantics. Five regression tests cover changed/identical duplicates, reorder, distinct owner evidence, and separate collection identities.
+
 ## 0.1.0-alpha.6 (2026-12-28) — Phase B development candidate
 
 - Separate explicit malformed-rejection, historical-import and duplicate-import contract runner using the existing guarded lifecycle; independent state/reload comparisons, pinned backup digests, distinct redacted report schema and outcome checks.

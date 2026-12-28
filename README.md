@@ -1,6 +1,6 @@
 # RoundTrip (working name)
 
-**Public source development preview: v0.1.0-alpha.6.** MIT licensed; not a registry release.
+**Public source development preview: v0.1.0-alpha.7.** MIT licensed; not a registry release.
 Registry/trademark clearance and independent release approval are outstanding.
 
 RoundTrip is a local-first recovery-contract SDK (TypeScript ESM and Playwright).

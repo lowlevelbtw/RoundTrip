@@ -63,6 +63,11 @@ function refEqual(a: RecordRef, b: RecordRef): boolean {
   return a.collection === b.collection && a.id === b.id;
 }
 
+function attachmentMatches(expected: ExpectedAttachment, observed: AttachmentState): boolean {
+  return refEqual(expected.owner, observed.owner) &&
+    observed.bytes.byteLength === expected.size && sha256Bytes(observed.bytes) === expected.sha256;
+}
+
 function getRecord(
   map: Map<string, Map<string, RecordState>>,
   collection: string,
@@ -148,6 +153,7 @@ export function compareSnapshots(
 
   // 2. Index observed records, detecting duplicates without silently overwriting
   const observedRecords = new Map<string, Map<string, RecordState>>();
+  const conflictingDuplicateRecords = new Set<RecordState>();
   for (const rec of observed.records) {
     let colMap = observedRecords.get(rec.collection);
     if (!colMap) {
@@ -156,6 +162,10 @@ export function compareSnapshots(
     }
     if (colMap.has(rec.id)) {
       push('DUPLICATE_RECORD');
+      // Duplicates are already a confirmed failure, but do not lose distinct
+      // mismatch evidence merely because an equal copy happened to be first.
+      const exp = getRecord(expectedRecords, rec.collection, rec.id);
+      if (exp && !isJsonEqual(exp.fields, rec.fields)) conflictingDuplicateRecords.add(exp);
       continue;
     }
     colMap.set(rec.id, rec);
@@ -168,7 +178,7 @@ export function compareSnapshots(
       push('MISSING_RECORD');
       continue;
     }
-    if (!isJsonEqual(expRec.fields, obsRec.fields)) {
+    if (!isJsonEqual(expRec.fields, obsRec.fields) || conflictingDuplicateRecords.has(expRec)) {
       push('FIELD_MISMATCH');
     }
   }
@@ -190,12 +200,15 @@ export function compareSnapshots(
 
   // 6. Index observed attachments, detecting duplicates and dangling owners
   const observedAttachments = new Map<string, AttachmentState>();
+  const conflictingDuplicateAttachments = new Set<ExpectedAttachment>();
   for (const att of observed.attachments) {
     if (!hasRecord(observedRecords, att.owner)) {
       push('DANGLING_REFERENCE');
     }
     if (observedAttachments.has(att.id)) {
       push('DUPLICATE_ATTACHMENT');
+      const exp = expectedAttachments.get(att.id);
+      if (exp && !attachmentMatches(exp, att)) conflictingDuplicateAttachments.add(exp);
       continue;
     }
     observedAttachments.set(att.id, att);
@@ -208,13 +221,7 @@ export function compareSnapshots(
       push('MISSING_ATTACHMENT');
       continue;
     }
-    const actualSize = obsAtt.bytes.byteLength;
-    const actualSha = sha256Bytes(obsAtt.bytes);
-    if (
-      !refEqual(expAtt.owner, obsAtt.owner) ||
-      actualSize !== expAtt.size ||
-      actualSha !== expAtt.sha256
-    ) {
+    if (!attachmentMatches(expAtt, obsAtt) || conflictingDuplicateAttachments.has(expAtt)) {
       push('ATTACHMENT_MISMATCH');
     }
   }
