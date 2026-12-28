@@ -49,7 +49,12 @@ jobs:
       - run: npm run test:repeat
       - name: Compare original plain Playwright baseline against SDK
         if: runner.os == 'Linux'
-        run: node scripts/compare_baseline.mjs
+        run: |
+          set -euo pipefail
+          test -s scripts/compare_baseline.mjs
+          node scripts/compare_baseline.mjs > baseline-comparison.json
+          node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync("baseline-comparison.json","utf8")); if(r.results?.length!==3 || r.results.some(x=>!x.sdk.environment.browser)) process.exit(1);'
+          cat baseline-comparison.json
       - run: npm run test:consumer
         env:
           PREVIEW_ARTIFACT_DIR: ${{ runner.os == 'Linux' && format('{0}/roundtrip-preview', runner.temp) || '' }}
