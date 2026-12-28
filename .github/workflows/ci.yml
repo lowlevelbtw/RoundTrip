@@ -33,6 +33,10 @@ jobs:
         with:
           node-version: '22.24.0'
           package-manager-cache: false
+      - name: Verify original preserved handoff manifest
+        if: runner.os == 'Linux'
+        working-directory: docs/historical/roundtrip-handoff-v0.1
+        run: sha256sum -c MANIFEST.sha256
       - run: npm ci --ignore-scripts --no-audit --no-fund --cache .npm-cache
       - run: npm run typecheck
       - run: npm run build
