@@ -31,7 +31,7 @@ test('owned synchronous-hang worker and inherited descendant stop at hard deadli
     assert.match(await readFile(join(dir, 'leader'), 'utf8'), /^\d+$/);
     assert.match(await readFile(join(dir, 'descendant'), 'utf8'), /^\d+$/);
     const beat = await readFile(join(dir, 'heartbeat'), 'utf8');
-    assert.ok(Number(beat) > 0, 'descendant actually ran');
+    assert.match(beat, /^[1-9]\d*$/, 'descendant completed at least one heartbeat');
     await delay(250);
     assert.equal(await readFile(join(dir, 'heartbeat'), 'utf8'), beat, 'descendant no longer writes');
   } finally { await rm(dir, { recursive: true, force: true }); }
