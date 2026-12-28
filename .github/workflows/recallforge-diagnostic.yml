@@ -2,6 +2,8 @@ name: Pinned RecallForge synthetic recovery diagnostic
 on:
   workflow_dispatch:
   push:
+    branches:
+      - evidence/t33-alpha9
     paths:
       - '.github/workflows/recallforge-diagnostic.yml'
       - 'examples/external-recallforge/**'
@@ -15,6 +17,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 2
+      - name: Verify exact alpha9 runtime and diagnostic inputs
+        run: |
+          set -euo pipefail
+          base=c33e4ce02b5e32ebf24f8db029b0d891791b362186b68af8369863487b9f1bc2
+          test "$(git rev-parse HEAD^)" = "$base"
+          git diff --exit-code "$base" -- . ':!.github/workflows/ci.yml' ':!.github/workflows/recallforge-diagnostic.yml'
+          printf 'Runtime base: %s\n' "$base"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '22.24.0'
