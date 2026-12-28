@@ -61,3 +61,21 @@ Ubuntu-latest failed the sandbox preflight; see the documented limitation and
 manual fail-closed compatibility diagnostic. Configured jobs
 are not completed execution evidence. Public package naming/trademark, genuine external integration feedback and separate registry release authorization
 remain independent gates.
+
+## Original external-app gate (T33) revalidated on alpha.9
+
+The exact alpha.9 runtime commit `c33e4ce02b5e32ebf24f8db029b0d891791b362186b68af8369863487b9f1bc2` was revalidated against the
+original pinned RecallForge source-library fixture on Ubuntu 22.04 in
+[hosted run 52324123034](https://github.com/lowlevelbtw/RoundTrip/actions/runs/52324123034). The evidence branch differed from the runtime
+commit only in two temporary workflow files; the job verified that fact before
+building. The diagnostic used Node 22.24.0, Playwright 1.66.0 and genuine Chromium
+160.0.8195.19 with sandbox requested. Upstream checkout identity and the exact
+pinned static HTML digest and byte size were checked; no hosted app or real user data
+was used. Three independent repetitions each returned PASS across all 12 stages,
+two expected records, two expected attachments, zero expected relations, zero
+findings and cleanup OK. Reports were byte-identical. The downloaded artifact's
+ZIP digest and all three report hashes were verified; [the original redacted
+reports, immutable workflow and provenance](https://github.com/lowlevelbtw/RoundTrip/tree/main/evidence/T33-alpha9-2026-12-28) are preserved in
+the source repository (not consumer files). The original fixture and limitations
+remain unchanged; this is technical T33 evidence, not independent human feedback
+(G5), maintainer endorsement, production recovery certification or registry approval.

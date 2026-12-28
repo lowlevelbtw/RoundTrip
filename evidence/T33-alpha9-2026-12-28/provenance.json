@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "gate": "T33",
+  "testedAtUTC": "2026-12-28",
+  "runtimeCommit": "c33e4ce02b5e32ebf24f8db029b0d891791b362186b68af8369863487b9f1bc2",
+  "workflowCommit": "bf540707adbc72ea5b2c3d35924abc99837880e0fdd4fe9fd11cbdafa2fa86ae",
+  "workflowBranch": "evidence/t33-alpha9",
+  "workflowPath": ".github/workflows/recallforge-diagnostic.yml",
+  "workflowBlobSHA": "4813ef8ae8e2596e5ce8fa595b0dcd9b0a77239fed6ec99b3d21debc62daed1d",
+  "execution": {
+    "runId": 52324123034,
+    "jobId": 161826062148,
+    "url": "https://github.com/lowlevelbtw/RoundTrip/actions/runs/52324123034",
+    "runner": "ubuntu-22.04",
+    "runnerImage": "ubuntu22/20261213.390",
+    "conclusion": "success",
+    "node": "22.24.0",
+    "playwright": "1.66.0",
+    "chromium": "160.0.8195.19",
+    "browserPreflight": {
+      "status": "PASS",
+      "sandboxRequested": true
+    },
+    "upstream": {
+      "repository": "https://github.com/DagerottDev/RecallForge",
+      "commit": "39694f1803f20b6ee49ffe6b8eb05cab5a123428",
+      "file": "mcq-exam-website/index.html",
+      "bytes": 5120336,
+      "sha256": "e7489e38b674a1b131c6d7b48e0860ba53b02a537fbf43a3124073f3d8116eb4"
+    },
+    "reportCount": 3,
+    "verdict": "PASS",
+    "allStagesPerReport": 12,
+    "findings": 0,
+    "expectedRecords": 2,
+    "expectedAttachments": 2,
+    "expectedRelations": 0,
+    "cleanup": "OK",
+    "reportsByteIdentical": true
+  },
+  "artifact": {
+    "id": 18060683874,
+    "name": "recallforge-t33-synthetic-only",
+    "archiveBytes": 1462,
+    "archiveSHA256": "dae42742d9d525fc5420742ed1aa0cec6ad7a57670dc8074dfb5865fc8da1729",
+    "entries": [
+      {
+        "name": "recallforge-synthetic-report-1.json",
+        "bytes": 792,
+        "sha256": "6881aed02b3dfa0f5b7cfc9a185d77fb6c92e285a3a155f5f5b17eeb92c90452"
+      },
+      {
+        "name": "recallforge-synthetic-report-2.json",
+        "bytes": 792,
+        "sha256": "6881aed02b3dfa0f5b7cfc9a185d77fb6c92e285a3a155f5f5b17eeb92c90452"
+      },
+      {
+        "name": "recallforge-synthetic-report-3.json",
+        "bytes": 792,
+        "sha256": "6881aed02b3dfa0f5b7cfc9a185d77fb6c92e285a3a155f5f5b17eeb92c90452"
+      }
+    ],
+    "crcVerified": true
+  },
+  "scope": "Synthetic pinned app source-library workflow only. No external contacts, user data, maintainer feedback, full-workspace or recovery guarantee."
+}
