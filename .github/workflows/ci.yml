@@ -47,6 +47,9 @@ jobs:
       - run: npm run test:unit
       - run: npm run test:integration
       - run: npm run test:repeat
+      - name: Compare original plain Playwright baseline against SDK
+        if: runner.os == 'Linux'
+        run: node scripts/compare_baseline.mjs
       - run: npm run test:consumer
         env:
           PREVIEW_ARTIFACT_DIR: ${{ runner.os == 'Linux' && format('{0}/roundtrip-preview', runner.temp) || '' }}

@@ -3,14 +3,14 @@
  * Runs the same healthy export/import/reload recovery check WITHOUT the RoundTrip SDK,
  * so authoring complexity, LOC, and fault-catching coverage can be measured honestly.
  */
-import assert from 'node:assert/strict';
+import { isDeepStrictEqual } from 'node:util';
 import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright';
-import { startFixtureServer } from './fixture-app/server.js';
+import { chromium, type Browser } from 'playwright';
+import { startFixtureServer, type FixtureMode } from './fixture-app/server.js';
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(THIS_DIR, '..', '..');
@@ -52,18 +52,28 @@ async function inspectDb(page: import('playwright').Page) {
   });
 }
 
+class BaselineMismatch extends Error { }
+function requireMatch(condition: boolean, code: string): void {
+  if (!condition) throw new BaselineMismatch(code);
+}
+
 async function main(): Promise<void> {
+  const mode = process.argv[2] ?? 'healthy';
+  if (process.argv.length > 3 || !['healthy','drop-record','corrupt-attachment'].includes(mode)) {
+    throw new Error('Unsupported fixed example mode');
+  }
   const expected = JSON.parse(await readFile(EXPECTED_JSON_PATH, 'utf8')) as {
     records: unknown[];
     attachments: Array<{ id: string; owner: unknown; size: number; sha256: string }>;
     relations: unknown[];
   };
-  const server = await startFixtureServer('healthy');
-  const tempDir = await mkdtemp(join(tmpdir(), 'pw-baseline-'));
-  const backupPath = join(tempDir, 'backup.bin');
-  const browser = await chromium.launch({ headless: true, chromiumSandbox: true });
-
+  const server = await startFixtureServer(mode as FixtureMode);
+  let tempDir: string | undefined;
+  let browser: Browser | undefined;
   try {
+    tempDir = await mkdtemp(join(tmpdir(), 'pw-baseline-'));
+    const backupPath = join(tempDir, 'backup.bin');
+    browser = await chromium.launch({ headless: true, chromiumSandbox: true });
     const srcCtx = await browser.newContext({ acceptDownloads: true, serviceWorkers: 'block' });
     const srcPage = await srcCtx.newPage();
     await srcPage.goto(server.origin);
@@ -129,26 +139,37 @@ async function main(): Promise<void> {
     await dstPage.waitForSelector('#status[data-ready="true"]');
     const afterReload = await inspectDb(dstPage);
 
-    assert.deepEqual(afterReload.records, expected.records);
-    assert.deepEqual(afterReload.relations, expected.relations);
-    assert.equal(afterReload.attachments.length, expected.attachments.length);
+    requireMatch(isDeepStrictEqual(afterReload.records, expected.records), 'RECORDS_DIFFER');
+    requireMatch(isDeepStrictEqual(afterReload.relations, expected.relations), 'RELATIONS_DIFFER');
+    requireMatch(afterReload.attachments.length === expected.attachments.length, 'ATTACHMENT_COUNT_DIFFERS');
     const att = afterReload.attachments[0]!;
     const attBytes = new Uint8Array(att.bytes);
     const sha = createHash('sha256').update(attBytes).digest('hex');
-    assert.equal(attBytes.byteLength, expected.attachments[0]!.size);
-    assert.equal(sha, expected.attachments[0]!.sha256);
+    requireMatch(attBytes.byteLength === expected.attachments[0]!.size, 'ATTACHMENT_SIZE_DIFFERS');
+    requireMatch(sha === expected.attachments[0]!.sha256, 'ATTACHMENT_HASH_DIFFERS');
 
     await dstCtx.close();
     await srcCtx.close();
-    process.stdout.write('PLAIN_PLAYWRIGHT_BASELINE: PASS\n');
   } finally {
-    await browser.close();
-    await rm(tempDir, { recursive: true, force: true });
-    await server.close();
+    try {
+      await browser?.close();
+    } finally {
+      try {
+        if (tempDir) await rm(tempDir, { recursive: true, force: true });
+      } finally {
+        await server.close();
+      }
+    }
   }
+  process.stdout.write('PLAIN_PLAYWRIGHT_BASELINE: PASS\n');
 }
 
-main().catch((err) => {
-  console.error('PLAIN_PLAYWRIGHT_BASELINE: FAIL', err);
-  process.exitCode = 1;
+main().catch((err: unknown) => {
+  if (err instanceof BaselineMismatch) {
+    console.error(`PLAIN_PLAYWRIGHT_BASELINE: FAIL ${err.message}`);
+    process.exitCode = 1;
+  } else {
+    console.error('PLAIN_PLAYWRIGHT_BASELINE: UNVERIFIED');
+    process.exitCode = 2;
+  }
 });
