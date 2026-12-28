@@ -12,6 +12,11 @@ if (process.argv.length > 3 || (process.argv.length === 3 && !installOnly)) {
   console.error('Usage: npm run test:consumer [-- --install-only]');
   process.exit(2);
 }
+const previewOutput = process.env.PREVIEW_ARTIFACT_DIR;
+if (previewOutput && (installOnly || !isAbsolute(previewOutput))) {
+  console.error('Preview output requires a new absolute directory and the full browser consumer gate.');
+  process.exit(2);
+}
 const npmCLI = process.env.npm_execpath;
 if (!npmCLI || !isAbsolute(npmCLI) || basename(npmCLI) !== 'npm-cli.js') {
   console.error('Use npm run test:consumer to select the trusted local npm CLI.');
@@ -147,6 +152,18 @@ assert.ok(contract.findings.some(f => f.code === 'INVALID_CONFIG'));
         }
       } catch { result.error = 'BROWSER_REPORT_INVALID'; result.browser = 'UNVERIFIED'; }
     }
+  }
+  if (exit === 0 && !installOnly && previewOutput) {
+    exit = 2;
+    try {
+      await mkdir(previewOutput);
+      await writeFile(join(previewOutput, info.filename), bytes, { flag: 'wx' });
+      await writeFile(join(previewOutput, 'SHA256SUMS.txt'),
+        `${result.package.sha256}  ${info.filename}\n`, { flag: 'wx' });
+    } catch {
+      throw new Error('PREVIEW_ARTIFACT_RETENTION_FAILED');
+    }
+    exit = 0;
   }
 } catch (err) {
   result.error ??= typeof err?.message === 'string' && /^[A-Z_]+$/.test(err.message)

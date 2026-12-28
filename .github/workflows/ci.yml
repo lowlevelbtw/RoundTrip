@@ -48,3 +48,15 @@ jobs:
       - run: npm run test:integration
       - run: npm run test:repeat
       - run: npm run test:consumer
+        env:
+          PREVIEW_ARTIFACT_DIR: ${{ runner.os == 'Linux' && format('{0}/roundtrip-preview', runner.temp) || '' }}
+      - run: sha256sum -c SHA256SUMS.txt
+        if: runner.os == 'Linux'
+        working-directory: ${{ runner.temp }}/roundtrip-preview
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: runner.os == 'Linux'
+        with:
+          name: roundtrip-tested-development-preview
+          path: ${{ runner.temp }}/roundtrip-preview/
+          if-no-files-found: error
+          retention-days: 30
