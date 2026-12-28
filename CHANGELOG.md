@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-alpha.9 — comparison deadline consistency
+
+- Record TIMEOUT and halt subsequent operations when a completed snapshot comparison crosses its stage deadline, even when it has established a semantic mismatch. Preserve the mismatch and FAIL verdict.
+- A timeout before the comparison establishes a mismatch remains UNVERIFIED. An in-budget comparison is unchanged. Align the shared Phase A/B comparison checkpoints with the already-bounded duplicate comparison path.
+- Thirty-six deterministic clock-control regressions across the four workflow types; no runtime timing sleeps or simulated browser claims.
+
 ## 0.1.0-alpha.8 — retain explicit target pristine failure
 
 - Preserve confirmed target non-pristine findings instead of degrading them to UNVERIFIED if the independent inspector is unavailable. Do not inspect or import an explicitly non-pristine target.

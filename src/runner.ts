@@ -628,9 +628,11 @@ async function runRecoveryCore(rawConfig: CaseConfig, hooks?: RunnerInternalHook
       if (diffs.length > 0) {
         stages.set('source-before', 'FAIL');
         findings.push(...diffs);
-        return finalize();
       }
+      // A completed mismatch is confirmed evidence, but a comparison that
+      // crosses its deadline must also record TIMEOUT and stop later work.
       assertWithinDeadline(sourceBeforeEnd);
+      if (diffs.length > 0) return finalize();
       stages.set('source-before', 'PASS');
     } catch (err) {
       handleStageError('source-before', err);
@@ -831,10 +833,9 @@ async function runRecoveryCore(rawConfig: CaseConfig, hooks?: RunnerInternalHook
         if (diffs.length > 0) {
           stages.set('target-after', 'FAIL');
           findings.push(...diffs);
-        } else {
-          assertWithinDeadline(targetAfterEnd);
-          stages.set('target-after', 'PASS');
         }
+        assertWithinDeadline(targetAfterEnd);
+        if (diffs.length === 0) stages.set('target-after', 'PASS');
       }
     } catch (err) {
       handleStageError('target-after', err);
@@ -866,10 +867,9 @@ async function runRecoveryCore(rawConfig: CaseConfig, hooks?: RunnerInternalHook
         if (diffs.length > 0) {
           stages.set('target-reload', 'FAIL');
           findings.push(...diffs);
-        } else {
-          assertWithinDeadline(targetReloadEnd);
-          stages.set('target-reload', 'PASS');
         }
+        assertWithinDeadline(targetReloadEnd);
+        if (diffs.length === 0) stages.set('target-reload', 'PASS');
       }
     } catch (err) {
       handleStageError('target-reload', err);
@@ -903,10 +903,9 @@ async function runRecoveryCore(rawConfig: CaseConfig, hooks?: RunnerInternalHook
         if (diffs.length > 0) {
           stages.set('source-after', 'FAIL');
           findings.push(...diffs);
-        } else {
-          assertWithinDeadline(sourceAfterEnd);
-          stages.set('source-after', 'PASS');
         }
+        assertWithinDeadline(sourceAfterEnd);
+        if (diffs.length === 0) stages.set('source-after', 'PASS');
       }
       if (hooks?.afterSourceAfterHook) {
         await runBounded(

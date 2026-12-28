@@ -1,6 +1,6 @@
 # RoundTrip (working name)
 
-**Public source development preview: v0.1.0-alpha.8.** MIT licensed; not a registry release.
+**Public source development preview: v0.1.0-alpha.9.** MIT licensed; not a registry release.
 Registry/trademark clearance and independent release approval are outstanding.
 
 RoundTrip is a local-first recovery-contract SDK (TypeScript ESM and Playwright).
@@ -50,7 +50,7 @@ and full consumer test distinction.
 The root ESM package exports `runRecovery(config: CaseConfig)`, snapshot comparison,
 validation, report validation and verdict exit-code mapping. `runRecoveryContract(config: RecoveryContractConfig)` adds explicit synthetic malformed-rejection, historical-import and duplicate-import contracts, with separate `assertValidRecoveryContractReport` validation. See [Phase B contracts](docs/PHASE_B_CONTRACTS.md) for the exact adapter outcome and fixture requirements.
 
-The preceding alpha.7 preview verified genuine Chromium execution of the synthetic fixture workflows on Ubuntu 22.04 and Windows (Playwright 1.66.0, Chromium 160.0.8195.19, sandbox requested; [CI evidence](https://github.com/lowlevelbtw/RoundTrip/actions/runs/52298194403)). The installed local-tarball consumer workflow also passed on both platforms. Alpha.8 requires fresh exact-head verification. The historical fixture is a documented synthetic old-format specimen, not a verified old-browser export. Ubuntu-latest failed the sandbox preflight. See
+The preceding alpha.8 preview verified genuine Chromium execution of the synthetic fixture workflows on Ubuntu 22.04 and Windows (Playwright 1.66.0, Chromium 160.0.8195.19, sandbox requested; [CI evidence](https://github.com/lowlevelbtw/RoundTrip/actions/runs/52300374730)). The installed local-tarball consumer workflow also passed on both platforms. Alpha.9 requires fresh exact-head verification. The historical fixture is a documented synthetic old-format specimen, not a verified old-browser export. Ubuntu-latest failed the sandbox preflight. See
 [limitations](docs/LIMITATIONS.md) and [security boundaries](SECURITY.md) and [locked dependency inventory](docs/DEPENDENCIES.md) before use.
 
 ## Optional independent-app candidate (source checkout only)
