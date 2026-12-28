@@ -1,6 +1,6 @@
 {
   "name": "roundtrip-sdk",
-  "version": "0.1.0-alpha.7",
+  "version": "0.1.0-alpha.8",
   "private": true,
   "description": "Local-first recovery contract testing SDK for verifying real export/import workflows against independent synthetic expectations.",
   "license": "MIT",

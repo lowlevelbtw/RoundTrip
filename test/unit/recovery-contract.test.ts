@@ -68,3 +68,32 @@ describe('Phase B controlled contract orchestration (not genuine browser tests)'
   it('later hook error or timeout cannot erase explicit outcome mismatch',async()=>{for(const error of [new Error('controlled hook'),new StageTimeoutError()]){const s=setup('malformed-rejection',{first:'accepted'});const r=await runRecoveryContractInternal(s.config,{...s.hooks,afterImportHook:async()=>{throw error;}});assertValidRecoveryContractReport(r);assert.equal(r.verdict,'FAIL');assert.equal(status(r,'import'),'FAIL');assert.ok(r.findings.some(f=>f.stage==='import'&&f.code==='IMPORT_OUTCOME_MISMATCH'));assert.ok(r.findings.some(f=>f.stage==='import'&&f.code===(error instanceof StageTimeoutError?'TIMEOUT':'IMPORT_FAILED')));assert.equal(status(r,'target-after'),'NOT_RUN');}});
   it('report validator rejects PASS without browser, wrong policy or nonmatching stage order',async()=>{const good=await run(setup('duplicate-import',{policy:'idempotent'}));for(const edit of [(r:typeof good)=>{r.environment.browser=null;},(r:typeof good)=>{r.duplicatePolicy=null;},(r:typeof good)=>{r.stages.reverse();}]){const r=structuredClone(good);edit(r);assert.throws(()=>assertValidRecoveryContractReport(r));}});
 });
+
+describe('Phase B target-pristine verdict retention (controlled orchestration)', () => {
+  for (const kind of ['malformed-rejection','historical-import','duplicate-import'] as const) {
+    it(kind + ': explicit false is FAIL without invoking unavailable inspector', async () => {
+      const s = setup(kind);
+      const inspect = s.config.adapter.inspect;
+      let targetInspectCalls = 0;
+      let targetSeen = false;
+      s.config.adapter.assertPristine = async () => {
+        targetSeen = kind !== 'duplicate-import' || s.counts().contexts === 2;
+        return !targetSeen;
+      };
+      s.config.adapter.inspect = async page => {
+        if (!targetSeen) return inspect(page);
+        targetInspectCalls++;
+        throw new Error('controlled unavailable target inspector');
+      };
+      const r = await run(s);
+      assert.equal(r.verdict, 'FAIL');
+      assert.equal(status(r, 'target-pristine'), 'FAIL');
+      assert.deepEqual(r.findings, [{stage:'target-pristine',code:'TARGET_NOT_PRISTINE',ordinal:1}]);
+      assert.equal(status(r,'import'),'NOT_RUN');
+      assert.equal(targetInspectCalls,0);
+      assert.equal(s.counts().imports,0);
+      assert.equal(s.counts().seeds,kind==='duplicate-import'?1:0);
+      assert.equal(s.counts().reloads,0);
+    });
+  }
+});

@@ -146,6 +146,51 @@ describe('Phase A browser integration matrix (real Chromium, zero browser mocks)
     }
   });
 
+  it('real populated target retains confirmed FAIL even if its independent inspector is unavailable', async () => {
+    const expected = await loadExpected();
+    const server = await startFixtureServer('prepopulate-target');
+    const base = createFixtureAdapter({ attachmentFilePath: ATTACHMENT_BIN_PATH });
+    let targetRejected = false;
+    let targetInspectCalls = 0;
+    let importCalled = false;
+    try {
+      const report = await runRecovery({
+        id: 'populated-target-inspector-unavailable',
+        origin: server.origin,
+        syntheticOnly: true,
+        expected,
+        adapter: {
+          ...base,
+          async assertPristine(page) {
+            const result = await base.assertPristine(page);
+            if (!result) targetRejected = true;
+            return result;
+          },
+          async inspect(page) {
+            if (targetRejected) {
+              targetInspectCalls++;
+              throw new Error('controlled inspector unavailable');
+            }
+            return base.inspect(page);
+          },
+          async importBackup(page, path) {
+            importCalled = true;
+            return base.importBackup(page, path);
+          },
+        },
+      });
+      assertValidReportSchema(report);
+      assert.equal(targetRejected, true);
+      assert.equal(report.verdict, 'FAIL');
+      assert.deepEqual(report.findings, [{ stage: 'target-pristine', code: 'TARGET_NOT_PRISTINE', ordinal: 1 }]);
+      assert.equal(report.stages.find(s => s.name === 'import')?.status, 'NOT_RUN');
+      assert.equal(targetInspectCalls, 0);
+      assert.equal(importCalled, false);
+    } finally {
+      await server.close();
+    }
+  });
+
   it('T06 (browser E2E): inspector returns invalid/missing arrays -> UNVERIFIED INVALID_OBSERVATION', async () => {
     const expected = await loadExpected();
     const server = await startFixtureServer('healthy');

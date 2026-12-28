@@ -732,6 +732,19 @@ async function runRecoveryCore(rawConfig: CaseConfig, hooks?: RunnerInternalHook
       if (!checkNetworkPolicy('target-pristine')) {
         return finalize();
       }
+      // Match source-pristine: a completed explicit false is confirmed
+      // evidence. An unavailable inspector must not erase that evidence.
+      if (typeof pristine !== 'boolean') {
+        stages.set('target-pristine', 'UNVERIFIED');
+        findings.push({ stage: 'target-pristine', code: 'INVALID_OBSERVATION', ordinal: 1 });
+        return finalize();
+      }
+      if (!pristine) {
+        stages.set('target-pristine', 'FAIL');
+        findings.push({ stage: 'target-pristine', code: 'TARGET_NOT_PRISTINE', ordinal: 1 });
+        return finalize();
+      }
+      // The true claim still requires a separate empty-state observation.
       const rawTargetObs = await runBounded(
         () => config.adapter.inspect(targetPage!),
         targetPristineEnd,
@@ -746,12 +759,7 @@ async function runRecoveryCore(rawConfig: CaseConfig, hooks?: RunnerInternalHook
         findings.push({ stage: 'target-pristine', code: 'INVALID_OBSERVATION', ordinal: 1 });
         return finalize();
       }
-      if (typeof pristine !== 'boolean') {
-        stages.set('target-pristine', 'UNVERIFIED');
-        findings.push({ stage: 'target-pristine', code: 'INVALID_OBSERVATION', ordinal: 1 });
-        return finalize();
-      }
-      if (!pristine || !isObservationEmpty(targetObsRes.value)) {
+      if (!isObservationEmpty(targetObsRes.value)) {
         stages.set('target-pristine', 'FAIL');
         findings.push({ stage: 'target-pristine', code: 'TARGET_NOT_PRISTINE', ordinal: 1 });
         return finalize();

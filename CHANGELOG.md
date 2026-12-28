@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-alpha.8 — retain explicit target pristine failure
+
+- Preserve confirmed target non-pristine findings instead of degrading them to UNVERIFIED if the independent inspector is unavailable. Do not inspect or import an explicitly non-pristine target.
+- An invalid pristine result remains UNVERIFIED; a true claim still requires a valid independent empty-state observation. The shared Phase A/B gate follows the established source-pristine order.
+- Seven controlled regression tests across Phase A and all three Phase B contracts, plus a real-browser populated-target regression.
+
 ## 0.1.0-alpha.7 — preserve duplicate-conflict evidence
 
 - Report the field or attachment mismatch when any validly observed duplicate copy differs from its expected identity, independent of whether that copy was first.

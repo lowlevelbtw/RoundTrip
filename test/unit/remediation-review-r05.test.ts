@@ -225,3 +225,55 @@ describe('r05 independent source-pristine and established FAIL regressions (cont
     }
   });
 });
+
+describe('Target pristine gate preserves established outcomes', () => {
+  for (const invalid of ['throws', 'invalid observation'] as const) {
+    it('retains TARGET_NOT_PRISTINE when the unnecessary inspector would ' + invalid, async () => {
+      const { config, counters } = setup();
+      const inspect = config.adapter.inspect;
+      let targetInspections = 0;
+      config.adapter.assertPristine = async page => isSource(page);
+      config.adapter.inspect = async page => {
+        if (isSource(page)) return inspect(page);
+        targetInspections++;
+        if (invalid === 'throws') throw new Error('controlled inspector unavailable');
+        return { records: [] } as unknown as Observation;
+      };
+      const report = await runRecoveryInternal(config, { launchBrowser: async () => fakeBrowser() });
+      assertValidReportSchema(report);
+      assert.equal(report.verdict, 'FAIL');
+      assert.deepEqual(report.findings, [{ stage: 'target-pristine', code: 'TARGET_NOT_PRISTINE', ordinal: 1 }]);
+      assert.equal(report.stages.find(s => s.name === 'target-pristine')?.status, 'FAIL');
+      assert.equal(report.stages.find(s => s.name === 'import')?.status, 'NOT_RUN');
+      assert.equal(targetInspections, 0);
+      assert.equal(counters().imported, false);
+    });
+  }
+  it('rejects invalid target pristine result without unnecessarily inspecting', async () => {
+    const { config, counters } = setup();
+    const inspect = config.adapter.inspect;
+    let targetInspections = 0;
+    config.adapter.assertPristine = async page => isSource(page) ? true : (null as unknown as boolean);
+    config.adapter.inspect = async page => {
+      if (isSource(page)) return inspect(page);
+      targetInspections++;
+      throw new Error('controlled inspector unavailable');
+    };
+    const report = await runRecoveryInternal(config, { launchBrowser: async () => fakeBrowser() });
+    assertValidReportSchema(report);
+    assert.equal(report.verdict, 'UNVERIFIED');
+    assert.deepEqual(report.findings, [{ stage: 'target-pristine', code: 'INVALID_OBSERVATION', ordinal: 1 }]);
+    assert.equal(targetInspections, 0);
+    assert.equal(counters().imported, false);
+  });
+  it('requires independent empty target evidence when the pristine claim is true', async () => {
+    const { config, counters } = setup();
+    const inspect = config.adapter.inspect;
+    config.adapter.inspect = async page => isSource(page) ? inspect(page) : observation();
+    const report = await runRecoveryInternal(config, { launchBrowser: async () => fakeBrowser() });
+    assertValidReportSchema(report);
+    assert.equal(report.verdict, 'FAIL');
+    assert.deepEqual(report.findings, [{ stage: 'target-pristine', code: 'TARGET_NOT_PRISTINE', ordinal: 1 }]);
+    assert.equal(counters().imported, false);
+  });
+});
