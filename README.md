@@ -37,7 +37,9 @@ node scripts/packed-example.mjs corrupt-attachment
 node scripts/watchdog.mjs healthy
 ```
 
-The packed example also runs from a genuine installed local tarball. The Linux
+The packed example also runs from a genuine installed local tarball. From the source checkout, `npm run test:consumer-install` creates a real local npm tarball, installs it in a fresh isolated consumer and checks the installed declarations and API. `npm run test:consumer` additionally runs the installed package's healthy synthetic Chromium example. Both commands clean up their temporary consumer directories. No registry version is available from this project.
+
+The Linux
 supervisor is limited to the fixed synthetic modes; unsupported Windows process
 group supervision returns UNVERIFIED. Missing Chromium never counts as a real
 browser PASS. See [distribution gates](docs/DISTRIBUTION.md) for the install-only
@@ -48,9 +50,9 @@ and full consumer test distinction.
 The root ESM package exports `runRecovery(config: CaseConfig)`, snapshot comparison,
 validation, report validation and verdict exit-code mapping. `runRecoveryContract(config: RecoveryContractConfig)` adds explicit synthetic malformed-rejection, historical-import and duplicate-import contracts, with separate `assertValidRecoveryContractReport` validation. See [Phase B contracts](docs/PHASE_B_CONTRACTS.md) for the exact adapter outcome and fixture requirements.
 
-The current development checkpoint does not establish genuine browser recovery: pinned Chromium installation was blocked here. The historical fixture is a documented synthetic old-format specimen, not a verified old-browser export. See
+The public development preview has verified genuine Chromium execution of the synthetic fixture workflows on Ubuntu 22.04 and Windows (Playwright 1.66.0, Chromium 160.0.8195.19, sandbox requested; [CI evidence](https://github.com/lowlevelbtw/RoundTrip/actions/runs/52248544977)). The installed local-tarball consumer workflow also passed on both platforms. The historical fixture is a documented synthetic old-format specimen, not a verified old-browser export. Ubuntu-latest failed the sandbox preflight. See
 [limitations](docs/LIMITATIONS.md) and [security boundaries](SECURITY.md) and [locked dependency inventory](docs/DEPENDENCIES.md) before use.
 
 ## Optional independent-app candidate (source checkout only)
 
-The [RecallForge adapter](examples/external-recallforge/README.md) targets a pinned independent MIT-licensed local app. Only adapter source, synthetic fixtures and provenance are included; its upstream HTML is not vendored and acquisition is explicit and optional. No mandatory network step is introduced. Real Chromium execution and independent user feedback are still pending T33/G5. This optional source example is excluded from the SDK tarball.
+The [RecallForge adapter (source checkout only)](https://github.com/lowlevelbtw/RoundTrip/tree/main/examples/external-recallforge) targets a pinned independent MIT-licensed local app. Only adapter source, synthetic fixtures and provenance are included; its upstream HTML is not vendored and acquisition is explicit and optional. No mandatory network step is introduced. Real Chromium execution and independent user feedback are still pending T33/G5. This optional source example is excluded from the SDK tarball.

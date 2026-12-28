@@ -1,4 +1,4 @@
-# Security Policy — RoundTrip (Phase A Prototype)
+# Security Policy — RoundTrip (Public Development Preview)
 
 ## Trust Model & Supported Environment
 
@@ -11,4 +11,4 @@
 
 ## Reporting a Security Issue
 
-This project is an unpublished local Phase A prototype. No public repository or private vulnerability disclosure channel has been configured yet by the project owner. Do not disclose vulnerabilities publicly; contact the project owner directly through an established private channel once configured.
+This project is a public development preview. No private vulnerability disclosure channel is documented here. Do not disclose vulnerabilities publicly; contact the project owner directly through an established private channel if available.

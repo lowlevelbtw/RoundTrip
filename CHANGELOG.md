@@ -5,7 +5,7 @@
 - Separate explicit malformed-rejection, historical-import and duplicate-import contract runner using the existing guarded lifecycle; independent state/reload comparisons, pinned backup digests, distinct redacted report schema and outcome checks.
 - Add synthetic Phase B fixture variants (genuine UI test entrypoints and controlled parser/runner tests), documented historical specimen and negative controls.
 - Add pinned Ubuntu/Windows CI, actual tarball consumer install/type smoke, and fixed-mode Linux process supervisor/watchdog tests.
-- Candidate only: real pinned Chromium unavailable in the local environment; hosted CI, external app validation, package name/license clearance and release approval remain unverified.
+- Public MIT-licensed development preview: [hosted CI](https://github.com/lowlevelbtw/RoundTrip/actions/runs/52248544977) verified genuine sandbox-requested Chromium 160.0.8195.19, native integration, repeatability and installed-tarball consumer checks on Ubuntu 22.04 and Windows; platform-specific POSIX tests are explicitly skipped on Windows. Ubuntu-latest sandbox preflight failed separately. Independent external app validation, registry/trademark clearance and release approval remain pending.
 
 ## 0.1.0-alpha.5 (2026-12-28) — Phase A Independent Remediation (`r05`)
 

@@ -1,6 +1,6 @@
 # Optional external-local-app contract (T33) — RecallForge
 
-**Status: BLOCKED for actual T33** (pinned sandboxed Chromium unavailable in the current environment). This is an optional, compiled adapter and literal fixture with verified pure contract checks, not a claim that the external app ran in a real browser or that T33 passed.
+**Status: actual T33 remains UNVERIFIED.** Pinned sandboxed Chromium was unavailable during this adapter's local preparation. Later hosted CI verified RoundTrip's own synthetic fixture workflows, not this optional independent app. This adapter and literal fixture have verified pure contract checks; no claim of a real-browser RecallForge run or T33 PASS is made.
 
 Pinned upstream: [DagerottDev/RecallForge](https://github.com/DagerottDev/RecallForge), commit [39694f1803f20b6ee49ffe6b8eb05cab5a123428](https://github.com/DagerottDev/RecallForge/commit/39694f1803f20b6ee49ffe6b8eb05cab5a123428), MIT license (full notice included). The checked-in self-contained `mcq-exam-website/index.html` is 5,120,336 bytes, SHA-256 `e7489e38b674a1b131c6d7b48e0860ba53b02a537fbf43a3124073f3d8116eb4`. It is not vendored. Acquire the exact checkout explicitly if needed (setup only); the adapter itself fetches nothing. Never use the hosted public app. The standalone runner rejects HTML differing from the pinned byte size/digest, serves it only at a disposable loopback origin, and uses RoundTrip's existing local guard and sandbox requirements.
 
