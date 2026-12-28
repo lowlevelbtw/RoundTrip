@@ -56,6 +56,8 @@ made solely from workflow configuration.
 
 CI uses full action commit pins, contents:read, bounded job time, a separate lock-only advisory audit (see [dependency inventory](DEPENDENCIES.md)), no untrusted
 pull_request_target and no publication. Actual browser integration and repeat
-checks are mandatory jobs, not silently skipped or simulated. Configured jobs
+checks are mandatory on Ubuntu 22.04 and Windows, not silently skipped or simulated.
+Ubuntu-latest failed the sandbox preflight; see the documented limitation and
+manual fail-closed compatibility diagnostic. Configured jobs
 are not completed execution evidence. Public package naming/trademark, genuine external integration feedback and separate registry release authorization
 remain independent gates.
