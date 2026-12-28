@@ -289,11 +289,13 @@ describe('RT-008: Absolute per-stage deadlines and late network-policy reconcili
         },
         {
           stageTimeoutMs: 1_000,
+          sourcePristineTimeoutMs: 5_000, // Startup only; target-pristine retains 1s.
           caseWatchdogMs: 15_000,
         },
       );
       assertValidReportSchema(report);
       assert.equal(report.verdict, 'UNVERIFIED');
+      assert.equal(callCount, 2, 'The target-pristine operation must actually start');
       assert.equal(report.stages.find((s) => s.name === 'target-pristine')?.status, 'UNVERIFIED');
       assert.equal(report.stages.find((s) => s.name === 'import')?.status, 'NOT_RUN');
       assert.ok(report.findings.some((f) => f.stage === 'target-pristine' && f.code === 'TIMEOUT'));

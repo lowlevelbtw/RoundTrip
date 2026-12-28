@@ -48,12 +48,14 @@ describe('T21 & T22: timeout stops subsequent stages and cleanup failure preserv
         },
         {
           stageTimeoutMs: 400,
+          sourcePristineTimeoutMs: 5_000, // Only real-browser startup; seed retains 400ms.
           caseWatchdogMs: 15_000,
           forceCleanupError: true,
         },
       );
 
       assertValidReportSchema(report);
+      assert.equal(seedStarted, true, "The timed seed must actually start");
       assert.equal(inspectCalledAfterTimeout, false);
       assert.equal(report.verdict, 'UNVERIFIED');
       assert.equal(report.cleanup, 'UNCERTAIN');

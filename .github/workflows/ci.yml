@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-latest, ubuntu-22.04, windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
@@ -42,6 +42,8 @@ jobs:
         run: npx --no-install playwright install --with-deps chromium
       - if: runner.os == 'Windows'
         run: npx --no-install playwright install chromium
+      - name: Verify genuine sandboxed Chromium launch
+        run: node scripts/browser-preflight.mjs
       - run: npm run test:unit
       - run: npm run test:integration
       - run: npm run test:repeat
