@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "fixtureVersion": "0.1.0-alpha.4",
+  "backupFormat": "roundtrip-fixture-backup-v1",
+  "fixtureSourcePath": "examples/fixture-app/app.html",
+  "fixtureSourceSha256": "7fc1a91effe4895b15968cb76a9b420696ddaf474c52986c2d0ab2cff86dcb9a",
+  "provenance": "Hand-authored synthetic JSON compatibility fixture for the pinned Phase A r04 exporter format; a historical browser export was not executed or claimed.",
+  "backup": {
+    "file": "backup-v1.json",
+    "sha256": "b9e43723b67812fcf82a09ea8924f0730384eae4e365140cd966e8c76d22ebb4"
+  },
+  "expected": {
+    "file": "expected.json",
+    "sha256": "6cd7faa09b42b3d1d9ee09cb673298901478de2cdd5c86db92add46ae72c0d54"
+  }
+}

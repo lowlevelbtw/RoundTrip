@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>RoundTrip Synthetic Fixture App</title>
+  </head>
+  <body>
+    <main>
+      <h1>RoundTrip Local Notes Fixture</h1>
+      <div id="status" data-ready="false">booting</div>
+
+      <section aria-label="seed-ui">
+        <button id="add-notebook-btn" type="button">Add Notebook</button>
+        <input id="nb-id" placeholder="notebook id" />
+        <input id="nb-title" placeholder="notebook title" />
+
+        <button id="add-note-btn" type="button">Add Note</button>
+        <input id="note-id" placeholder="note id" />
+        <textarea id="note-fields-json" placeholder="fields json"></textarea>
+
+        <input id="att-id" placeholder="attachment id" />
+        <input id="att-owner-col" placeholder="owner collection" />
+        <input id="att-owner-id" placeholder="owner id" />
+        <input id="att-file" type="file" />
+        <button id="add-att-btn" type="button">Add Attachment</button>
+
+        <input id="rel-json" placeholder="relation json" />
+        <button id="add-rel-btn" type="button">Add Relation</button>
+      </section>
+
+      <section aria-label="backup-ui">
+        <button id="export-btn" type="button">Export Backup</button>
+        <input id="import-file" type="file" />
+        <button id="import-btn" type="button">Import Backup</button>
+      </section>
+
+      <pre id="summary"></pre>
+    </main>
+
+    <script type="module">
+      const MODE = window.__FIXTURE_MODE__ || 'healthy';
+      const DB_NAME = 'roundtrip_fixture_db';
+      const DB_VERSION = 1;
+
+      function openDb() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains('records')) {
+              db.createObjectStore('records', { keyPath: ['collection', 'id'] });
+            }
+            if (!db.objectStoreNames.contains('attachments')) {
+              db.createObjectStore('attachments', { keyPath: 'id' });
+            }
+            if (!db.objectStoreNames.contains('relations')) {
+              db.createObjectStore('relations', { autoIncrement: true });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      function txComplete(tx) {
+        return new Promise((resolve, reject) => {
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+          tx.onabort = () => reject(tx.error || new Error('Transaction aborted'));
+        });
+      }
+
+      function getAll(store) {
+        return new Promise((resolve, reject) => {
+          const req = store.getAll();
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function readAllFromDb() {
+        const db = await openDb();
+        try {
+          const tx = db.transaction(['records', 'attachments', 'relations'], 'readonly');
+          const [records, attachments, relations] = await Promise.all([
+            getAll(tx.objectStore('records')),
+            getAll(tx.objectStore('attachments')),
+            getAll(tx.objectStore('relations')),
+          ]);
+          return { records, attachments, relations };
+        } finally {
+          db.close();
+        }
+      }
+
+      async function renderSummary() {
+        const state = await readAllFromDb();
+        document.getElementById('summary').textContent = JSON.stringify({
+          records: state.records.length,
+          attachments: state.attachments.length,
+          relations: state.relations.length,
+        });
+      }
+
+      function setStatus(text, ready = true) {
+        const el = document.getElementById('status');
+        el.textContent = text;
+        el.setAttribute('data-ready', ready ? 'true' : 'false');
+      }
+
+      function bytesToBase64(bytes) {
+        let bin = '';
+        for (let i = 0; i < bytes.length; i += 1) {
+          bin += String.fromCharCode(bytes[i]);
+        }
+        return btoa(bin);
+      }
+
+      function base64ToBytes(b64) {
+        const bin = atob(b64);
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i += 1) {
+          out[i] = bin.charCodeAt(i);
+        }
+        return out;
+      }
+
+      document.getElementById('add-notebook-btn').addEventListener('click', async () => {
+        const id = document.getElementById('nb-id').value;
+        const title = document.getElementById('nb-title').value;
+        const db = await openDb();
+        try {
+          const tx = db.transaction('records', 'readwrite');
+          tx.objectStore('records').put({ collection: 'notebooks', id, fields: { title } });
+          await txComplete(tx);
+        } finally {
+          db.close();
+        }
+        await renderSummary();
+        setStatus('notebook-added', true);
+      });
+
+      document.getElementById('add-note-btn').addEventListener('click', async () => {
+        const id = document.getElementById('note-id').value;
+        const fields = JSON.parse(document.getElementById('note-fields-json').value);
+        const db = await openDb();
+        try {
+          const tx = db.transaction('records', 'readwrite');
+          tx.objectStore('records').put({ collection: 'notes', id, fields });
+          await txComplete(tx);
+        } finally {
+          db.close();
+        }
+        await renderSummary();
+        setStatus('note-added', true);
+      });
+
+      document.getElementById('add-att-btn').addEventListener('click', async () => {
+        const id = document.getElementById('att-id').value;
+        const ownerCol = document.getElementById('att-owner-col').value;
+        const ownerId = document.getElementById('att-owner-id').value;
+        const fileInput = document.getElementById('att-file');
+        const file = fileInput.files && fileInput.files[0];
+        const buf = file ? new Uint8Array(await file.arrayBuffer()) : new Uint8Array(0);
+        const db = await openDb();
+        try {
+          const tx = db.transaction('attachments', 'readwrite');
+          tx.objectStore('attachments').put({
+            id,
+            owner: { collection: ownerCol, id: ownerId },
+            bytes: buf,
+          });
+          await txComplete(tx);
+        } finally {
+          db.close();
+        }
+        await renderSummary();
+        setStatus('attachment-added', true);
+      });
+
+      document.getElementById('add-rel-btn').addEventListener('click', async () => {
+        const rel = JSON.parse(document.getElementById('rel-json').value);
+        const db = await openDb();
+        try {
+          const tx = db.transaction('relations', 'readwrite');
+          tx.objectStore('relations').add(rel);
+          await txComplete(tx);
+        } finally {
+          db.close();
+        }
+        await renderSummary();
+        setStatus('relation-added', true);
+      });
+
+      document.getElementById('export-btn').addEventListener('click', async () => {
+        if (MODE === 'empty-download') {
+          const blob = new Blob([], { type: 'application/octet-stream' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'empty-backup.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          return;
+        }
+        if (MODE === 'oversized-download') {
+          const big = new Uint8Array(11 * 1024 * 1024);
+          big[0] = 65;
+          const blob = new Blob([big], { type: 'application/octet-stream' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'oversized-backup.bin';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          return;
+        }
+
+        const state = await readAllFromDb();
+        const payload = {
+          format: 'roundtrip-fixture-backup-v1',
+          records: state.records,
+          attachments: state.attachments.map((att) => ({
+            id: att.id,
+            owner: att.owner,
+            base64: bytesToBase64(new Uint8Array(att.bytes)),
+          })),
+          relations: state.relations,
+        };
+
+        if (MODE === 'mutate-source-on-export') {
+          // Deliberate defect (T13): mutate source state during export
+          const db = await openDb();
+          try {
+            const tx = db.transaction('records', 'readwrite');
+            const first = state.records[0];
+            if (first) {
+              tx.objectStore('records').put({
+                collection: first.collection,
+                id: first.id,
+                fields: { ...first.fields, title: 'MUTATED_DURING_EXPORT' },
+              });
+            }
+            await txComplete(tx);
+          } finally {
+            db.close();
+          }
+        }
+
+        const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = MODE === 'hostile-filename' ? '../../../etc/passwd' : 'fixture-backup.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setStatus('export-complete', true);
+      });
+
+      // Phase B: explicit import outcomes and deliberate isolated mutants.
+      // The original Phase A handler below is preserved for all original modes.
+      async function phaseBImport(file) {
+        setStatus('import-pending', false);
+        if (!file) {
+          setStatus('import-error', true);
+          return;
+        }
+        try {
+          const { BackupRejected, MAX_BACKUP_BYTES, parseFixtureBackup,
+            firstValidRecordForMutant, fixtureStatesEqual } = await import('/phaseb-import.mjs');
+          try {
+            if (file.size > MAX_BACKUP_BYTES) throw new BackupRejected('backup-size');
+            const rawFile = await file.arrayBuffer();
+            let text;
+            try {
+              text = new TextDecoder('utf-8', { fatal: true }).decode(rawFile);
+            } catch {
+              throw new BackupRejected('backup-utf8');
+            }
+            if (MODE === 'phaseb-malformed-partial-write') {
+              // Deliberate defect T29: one valid prefix is committed BEFORE full validation.
+              const prefix = firstValidRecordForMutant(text);
+              if (prefix) {
+                const partial = await openDb();
+                try {
+                  const tx = partial.transaction('records', 'readwrite');
+                  tx.objectStore('records').put(prefix);
+                  await txComplete(tx);
+                } finally {
+                  partial.close();
+                }
+              }
+            }
+            const backup = parseFixtureBackup(text);
+            const duplicate = (MODE === 'phaseb-duplicate-reject' ||
+              MODE === 'phaseb-duplicate-append-relation') &&
+              fixtureStatesEqual(await readAllFromDb(), backup);
+            if (duplicate && MODE === 'phaseb-duplicate-reject') {
+              setStatus('import-rejected', true);
+              return;
+            }
+            const db = await openDb();
+            try {
+              const tx = db.transaction(['records', 'attachments', 'relations'], 'readwrite');
+              const complete = txComplete(tx);
+              try {
+                if (duplicate && MODE === 'phaseb-duplicate-append-relation') {
+                  // Deliberate defect T31: a second accept appends duplicate relationships.
+                  for (const rel of backup.relations) tx.objectStore('relations').add(rel);
+                } else {
+                  // Validation is complete before a single atomic replace transaction.
+                  tx.objectStore('records').clear();
+                  tx.objectStore('attachments').clear();
+                  tx.objectStore('relations').clear();
+                  for (const rec of backup.records) tx.objectStore('records').put(rec);
+                  for (const att of backup.attachments) tx.objectStore('attachments').put(att);
+                  for (const rel of backup.relations) tx.objectStore('relations').add(rel);
+                }
+              } catch (error) {
+                tx.abort();
+                await complete.catch(() => {});
+                throw error;
+              }
+              await complete;
+            } finally { db.close(); }
+            if (MODE === 'phaseb-historical-lose-relation-on-reload') {
+              sessionStorage.setItem('roundtrip_phaseb_drop_relation_on_reload', '1');
+            }
+            await renderSummary();
+            setStatus('import-complete', true);
+          } catch (error) {
+            if (!(error instanceof BackupRejected)) throw error;
+            await renderSummary();
+            setStatus('import-rejected', true);
+          }
+        } catch {
+          // A fault is NOT an observed application rejection.
+          setStatus('import-error', true);
+        }
+      }
+
+      document.getElementById('import-btn').addEventListener('click', async () => {
+        const fileInput = document.getElementById('import-file');
+        const file = fileInput.files && fileInput.files[0];
+        if (MODE.startsWith('phaseb-')) {
+          await phaseBImport(file);
+          return;
+        }
+        if (!file) {
+          setStatus('import-no-file', false);
+          return;
+        }
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+
+        let records = Array.isArray(parsed.records) ? [...parsed.records] : [];
+        let attachments = Array.isArray(parsed.attachments)
+          ? parsed.attachments.map((a) => ({
+              id: a.id,
+              owner: a.owner,
+              bytes: base64ToBytes(a.base64),
+            }))
+          : [];
+        let relations = Array.isArray(parsed.relations) ? [...parsed.relations] : [];
+
+        // Deliberate buggy variants for Phase A negative controls
+        if (MODE === 'drop-record' && records.length > 0) {
+          // Drop the note record (T02)
+          records = records.filter((r) => !(r.collection === 'notes' && r.id === 'note-001'));
+        }
+        if (MODE === 'corrupt-attachment' && attachments.length > 0) {
+          // Flip 1 bit while keeping exact same byte length (T03)
+          const copy = new Uint8Array(attachments[0].bytes);
+          if (copy.length > 0) {
+            copy[0] = copy[0] ^ 0x01;
+          }
+          attachments[0] = { ...attachments[0], bytes: copy };
+        }
+
+        const db = await openDb();
+        try {
+          const tx = db.transaction(['records', 'attachments', 'relations'], 'readwrite');
+          tx.objectStore('records').clear();
+          tx.objectStore('attachments').clear();
+          tx.objectStore('relations').clear();
+          for (const rec of records) {
+            tx.objectStore('records').put(rec);
+          }
+          for (const att of attachments) {
+            tx.objectStore('attachments').put(att);
+          }
+          for (const rel of relations) {
+            tx.objectStore('relations').add(rel);
+          }
+          await txComplete(tx);
+        } finally {
+          db.close();
+        }
+
+        if (MODE === 'lose-on-reload') {
+          sessionStorage.setItem('roundtrip_wipe_on_reload', '1');
+        }
+
+        await renderSummary();
+        setStatus('import-complete', true);
+      });
+
+      // Boot sequence
+      async function boot() {
+        if (MODE === 'phaseb-historical-lose-relation-on-reload' &&
+            sessionStorage.getItem('roundtrip_phaseb_drop_relation_on_reload') === '1') {
+          // Deliberate T30 reload negative control: relationship loss only.
+          const db = await openDb();
+          try {
+            const tx = db.transaction('relations', 'readwrite');
+            tx.objectStore('relations').clear();
+            await txComplete(tx);
+          } finally { db.close(); }
+        }
+
+        if (MODE === 'lose-on-reload' && sessionStorage.getItem('roundtrip_wipe_on_reload') === '1') {
+          // Deliberate defect (T14): boot code accidentally wipes IndexedDB on reload
+          const db = await openDb();
+          try {
+            const tx = db.transaction(['records', 'attachments', 'relations'], 'readwrite');
+            tx.objectStore('records').clear();
+            tx.objectStore('attachments').clear();
+            tx.objectStore('relations').clear();
+            await txComplete(tx);
+          } finally {
+            db.close();
+          }
+        }
+
+        if (MODE === 'prepopulate-target' && window.__PREPOPULATE_THIS_LOAD__) {
+          const db = await openDb();
+          try {
+            const tx = db.transaction('records', 'readwrite');
+            tx.objectStore('records').put({
+              collection: 'notes',
+              id: 'preexisting-01',
+              fields: { title: 'Stray preexisting record' },
+            });
+            await txComplete(tx);
+          } finally {
+            db.close();
+          }
+        }
+
+        if (MODE === 'external-fetch') {
+          try {
+            await fetch('https://example.invalid/leak');
+          } catch {
+            // Blocked by network guard
+          }
+        }
+
+        if (MODE === 'websocket-attempt') {
+          try {
+            const ws = new WebSocket('ws://127.0.0.1:9999/ws');
+            ws.onerror = () => {};
+          } catch {
+            // Blocked by WebSocket guard
+          }
+        }
+
+        if (MODE === 'unexpected-popup') {
+          window.open('about:blank', '_blank');
+        }
+
+        if (MODE === 'service-worker-register' && 'serviceWorker' in navigator) {
+          try {
+            await navigator.serviceWorker.register('/sw.js');
+          } catch {
+            // Blocked by serviceWorkers: 'block'
+          }
+        }
+
+        await renderSummary();
+        setStatus('ready', true);
+      }
+
+      boot().catch(() => setStatus('boot-error', false));
+    </script>
+  </body>
+</html>

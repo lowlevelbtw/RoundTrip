@@ -1,0 +1,51 @@
+{
+  "records": [
+    {
+      "collection": "notebooks",
+      "id": "n-01",
+      "fields": {
+        "title": "Synthetic notebook"
+      }
+    },
+    {
+      "collection": "notes",
+      "id": "note-001",
+      "fields": {
+        "title": "नमस्ते",
+        "text": "café\n🧪",
+        "labels": [
+          "a",
+          "b"
+        ],
+        "archived": false,
+        "count": 0,
+        "nullable": null,
+        "identifier": "00123"
+      }
+    }
+  ],
+  "attachments": [
+    {
+      "id": "att-01",
+      "owner": {
+        "collection": "notes",
+        "id": "note-001"
+      },
+      "size": 13,
+      "sha256": "4b902848fc8d3b9ecfa5e73e21d389a6f1479f5fc49ba5a97284d39134a6296a"
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "collection": "notes",
+        "id": "note-001"
+      },
+      "kind": "belongs-to",
+      "to": {
+        "collection": "notebooks",
+        "id": "n-01"
+      }
+    }
+  ]
+}

@@ -1,0 +1,906 @@
+
+> roundtrip-sdk@0.1.0-alpha.4 test:unit
+> node --test build/test/unit/*.test.js
+
+TAP version 13
+# Subtest: Artifacts safety: owned workspace, symlink rejection, and size bounds (T20/T24)
+    # Subtest: creates owned temp dir, verifies regular file, and cleans up safely
+    ok 1 - creates owned temp dir, verifies regular file, and cleans up safely
+      ---
+      duration_ms: 8.108322
+      type: 'test'
+      ...
+    # Subtest: rejects empty 0-byte artifact
+    ok 2 - rejects empty 0-byte artifact
+      ---
+      duration_ms: 2.895666
+      type: 'test'
+      ...
+    # Subtest: rejects artifact exceeding maxBytes
+    ok 3 - rejects artifact exceeding maxBytes
+      ---
+      duration_ms: 1.550024
+      type: 'test'
+      ...
+    # Subtest: rejects symlink at artifactPath
+    ok 4 - rejects symlink at artifactPath
+      ---
+      duration_ms: 1.773653
+      type: 'test'
+      ...
+    # Subtest: refuses to delete a directory not created by RoundTrip runner
+    ok 5 - refuses to delete a directory not created by RoundTrip runner
+      ---
+      duration_ms: 0.28869
+      type: 'test'
+      ...
+    1..5
+ok 1 - Artifacts safety: owned workspace, symlink rejection, and size bounds (T20/T24)
+  ---
+  duration_ms: 15.737789
+  type: 'suite'
+  ...
+# Subtest: T07: duplicate actual identity is detected without silent overwrite
+    # Subtest: flags DUPLICATE_RECORD on duplicate (collection, id)
+    ok 1 - flags DUPLICATE_RECORD on duplicate (collection, id)
+      ---
+      duration_ms: 1.203836
+      type: 'test'
+      ...
+    # Subtest: flags DUPLICATE_ATTACHMENT on duplicate attachment id
+    ok 2 - flags DUPLICATE_ATTACHMENT on duplicate attachment id
+      ---
+      duration_ms: 0.244726
+      type: 'test'
+      ...
+    # Subtest: flags DUPLICATE_RELATION on duplicate relation tuple
+    ok 3 - flags DUPLICATE_RELATION on duplicate relation tuple
+      ---
+      duration_ms: 0.276355
+      type: 'test'
+      ...
+    1..3
+ok 2 - T07: duplicate actual identity is detected without silent overwrite
+  ---
+  duration_ms: 2.570782
+  type: 'suite'
+  ...
+# Subtest: T08: unexpected extra record/attachment
+    # Subtest: flags EXTRA_RECORD
+    ok 1 - flags EXTRA_RECORD
+      ---
+      duration_ms: 0.989169
+      type: 'test'
+      ...
+    # Subtest: flags EXTRA_ATTACHMENT
+    ok 2 - flags EXTRA_ATTACHMENT
+      ---
+      duration_ms: 0.286765
+      type: 'test'
+      ...
+    1..2
+ok 3 - T08: unexpected extra record/attachment
+  ---
+  duration_ms: 1.443165
+  type: 'suite'
+  ...
+# Subtest: T09: object property order and collection order do not affect equality
+    # Subtest: passes when object keys and array collections are reordered
+    ok 1 - passes when object keys and array collections are reordered
+      ---
+      duration_ms: 0.386898
+      type: 'test'
+      ...
+    1..1
+ok 4 - T09: object property order and collection order do not affect equality
+  ---
+  duration_ms: 0.622708
+  type: 'suite'
+  ...
+# Subtest: T10: array order, type, null vs absent, and Unicode code-unit differences fail
+    # Subtest: fails FIELD_MISMATCH on array order change
+    ok 1 - fails FIELD_MISMATCH on array order change
+      ---
+      duration_ms: 0.337226
+      type: 'test'
+      ...
+    # Subtest: fails FIELD_MISMATCH on type change (string "00123" vs number 123)
+    ok 2 - fails FIELD_MISMATCH on type change (string "00123" vs number 123)
+      ---
+      duration_ms: 0.168721
+      type: 'test'
+      ...
+    # Subtest: fails FIELD_MISMATCH on null vs absent property
+    ok 3 - fails FIELD_MISMATCH on null vs absent property
+      ---
+      duration_ms: 0.21456
+      type: 'test'
+      ...
+    # Subtest: fails FIELD_MISMATCH on Unicode NFC vs NFD normalization change
+    ok 4 - fails FIELD_MISMATCH on Unicode NFC vs NFD normalization change
+      ---
+      duration_ms: 0.288509
+      type: 'test'
+      ...
+    1..4
+ok 5 - T10: array order, type, null vs absent, and Unicode code-unit differences fail
+  ---
+  duration_ms: 1.239998
+  type: 'suite'
+  ...
+# Subtest: T11: collision-safe identity tuples with delimiters and Unicode
+    # Subtest: distinguishes ("a:b", "c") from ("a", "b:c") and ("a\\0b", "c") from ("a", "b\\0c")
+    ok 1 - distinguishes ("a:b", "c") from ("a", "b:c") and ("a\\0b", "c") from ("a", "b\\0c")
+      ---
+      duration_ms: 0.259371
+      type: 'test'
+      ...
+    1..1
+ok 6 - T11: collision-safe identity tuples with delimiters and Unicode
+  ---
+  duration_ms: 0.330501
+  type: 'suite'
+  ...
+# Subtest: T12: empty attachment vs absent attachment
+    # Subtest: passes when empty 0-byte attachment is expected and observed
+    ok 1 - passes when empty 0-byte attachment is expected and observed
+      ---
+      duration_ms: 0.129706
+      type: 'test'
+      ...
+    # Subtest: fails MISSING_ATTACHMENT when expected empty attachment is absent
+    ok 2 - fails MISSING_ATTACHMENT when expected empty attachment is absent
+      ---
+      duration_ms: 0.16655
+      type: 'test'
+      ...
+    1..2
+ok 7 - T12: empty attachment vs absent attachment
+  ---
+  duration_ms: 0.369134
+  type: 'suite'
+  ...
+# Subtest: T15: missing/extra relation and dangling references
+    # Subtest: flags MISSING_RELATION
+    ok 1 - flags MISSING_RELATION
+      ---
+      duration_ms: 0.138314
+      type: 'test'
+      ...
+    # Subtest: flags EXTRA_RELATION
+    ok 2 - flags EXTRA_RELATION
+      ---
+      duration_ms: 0.172954
+      type: 'test'
+      ...
+    # Subtest: flags DANGLING_REFERENCE on dangling attachment owner
+    ok 3 - flags DANGLING_REFERENCE on dangling attachment owner
+      ---
+      duration_ms: 0.135357
+      type: 'test'
+      ...
+    # Subtest: flags DANGLING_REFERENCE on dangling relation endpoint
+    ok 4 - flags DANGLING_REFERENCE on dangling relation endpoint
+      ---
+      duration_ms: 0.097809
+      type: 'test'
+      ...
+    1..4
+ok 8 - T15: missing/extra relation and dangling references
+  ---
+  duration_ms: 0.645179
+  type: 'suite'
+  ...
+# Subtest: T21 & T22: timeout stops subsequent stages and cleanup failure preserves verdict precedence
+    # Subtest: T21: stage timeout aborts without calling next stage and reports UNVERIFIED + cleanup uncertainty
+    ok 1 - T21: stage timeout aborts without calling next stage and reports UNVERIFIED + cleanup uncertainty
+      ---
+      duration_ms: 728.968538
+      type: 'test'
+      ...
+    # Subtest: T22: confirmed mismatch followed by cleanup failure keeps FAIL verdict and reports cleanup issue
+    ok 2 - T22: confirmed mismatch followed by cleanup failure keeps FAIL verdict and reports cleanup issue
+      ---
+      duration_ms: 511.92692
+      type: 'test'
+      ...
+    1..2
+ok 9 - T21 & T22: timeout stops subsequent stages and cleanup failure preserves verdict precedence
+  ---
+  duration_ms: 1242.072453
+  type: 'suite'
+  ...
+# Subtest: RT-003: Observation & Expected resource bounds (exact limit and limit+1)
+    # Subtest: rejects 1,638,796-byte observation metadata (independent audit reproduction)
+    ok 1 - rejects 1,638,796-byte observation metadata (independent audit reproduction)
+      ---
+      duration_ms: 9.20234
+      type: 'test'
+      ...
+    # Subtest: enforces exact 1 MiB metadata boundary (1,048,576 accepted; 1,048,577 rejected) on Observation
+    ok 2 - enforces exact 1 MiB metadata boundary (1,048,576 accepted; 1,048,577 rejected) on Observation
+      ---
+      duration_ms: 23.607638
+      type: 'test'
+      ...
+    # Subtest: enforces escaped JSON byte expansion against 1 MiB metadata budget
+    ok 3 - enforces escaped JSON byte expansion against 1 MiB metadata budget
+      ---
+      duration_ms: 1.860966
+      type: 'test'
+      ...
+    # Subtest: keeps binary attachment byte budget separate from 1 MiB metadata budget
+    ok 4 - keeps binary attachment byte budget separate from 1 MiB metadata budget
+      ---
+      duration_ms: 1.447873
+      type: 'test'
+      ...
+    # Subtest: enforces exact MAX_RELATIONS (2,000 accepted; 2,001 rejected) on Observation and Expected
+    ok 5 - enforces exact MAX_RELATIONS (2,000 accepted; 2,001 rejected) on Observation and Expected
+      ---
+      duration_ms: 35.071429
+      type: 'test'
+      ...
+    # Subtest: checks array length BEFORE traversing elements (pre-traversal rejection)
+    ok 6 - checks array length BEFORE traversing elements (pre-traversal rejection)
+      ---
+      duration_ms: 0.255618
+      type: 'test'
+      ...
+    # Subtest: enforces exact UTF-8 string byte limit (16,384 accepted; 16,385 rejected) including multibyte chars
+    ok 7 - enforces exact UTF-8 string byte limit (16,384 accepted; 16,385 rejected) including multibyte chars
+      ---
+      duration_ms: 0.339216
+      type: 'test'
+      ...
+    1..7
+ok 10 - RT-003: Observation & Expected resource bounds (exact limit and limit+1)
+  ---
+  duration_ms: 72.874925
+  type: 'suite'
+  ...
+# Subtest: RT-004: Safe runtime configuration boundary without invoking getters
+    # Subtest: handles null, undefined, primitives, and arrays without rejecting
+    ok 1 - handles null, undefined, primitives, and arrays without rejecting
+      ---
+      duration_ms: 4.095469
+      type: 'test'
+      ...
+    # Subtest: rejects throwing getter on rawConfig.id without invoking getter
+    ok 2 - rejects throwing getter on rawConfig.id without invoking getter
+      ---
+      duration_ms: 12.272924
+      type: 'test'
+      ...
+    # Subtest: rejects throwing getters on adapter methods without invoking getters
+    ok 3 - rejects throwing getters on adapter methods without invoking getters
+      ---
+      duration_ms: 2.301651
+      type: 'test'
+      ...
+    1..3
+ok 11 - RT-004: Safe runtime configuration boundary without invoking getters
+  ---
+  duration_ms: 19.144556
+  type: 'suite'
+  ...
+# Subtest: RT-005: Complete recursive assertValidReportSchema validation
+    # Subtest: accepts a legitimate PASS report
+    ok 1 - accepts a legitimate PASS report
+      ---
+      duration_ms: 0.42974
+      type: 'test'
+      ...
+    # Subtest: rejects contradictory PASS report with null coverage/environment and NOT_RUN stages (audit repro)
+    ok 2 - rejects contradictory PASS report with null coverage/environment and NOT_RUN stages (audit repro)
+      ---
+      duration_ms: 0.307151
+      type: 'test'
+      ...
+    # Subtest: rejects PASS report when any stage is not PASS or findings > 0 or cleanup !== OK
+    ok 3 - rejects PASS report when any stage is not PASS or findings > 0 or cleanup !== OK
+      ---
+      duration_ms: 0.3672
+      type: 'test'
+      ...
+    # Subtest: rejects UNVERIFIED verdict when confirmed FAIL stage or finding is present
+    ok 4 - rejects UNVERIFIED verdict when confirmed FAIL stage or finding is present
+      ---
+      duration_ms: 0.18308
+      type: 'test'
+      ...
+    # Subtest: rejects unknown finding codes, invalid ordinals, unsorted findings, and unexpected keys
+    ok 5 - rejects unknown finding codes, invalid ordinals, unsorted findings, and unexpected keys
+      ---
+      duration_ms: 0.534121
+      type: 'test'
+      ...
+    # Subtest: accepts legitimate truncated FAIL report with 100 visible findings and findingCount=150
+    ok 6 - accepts legitimate truncated FAIL report with 100 visible findings and findingCount=150
+      ---
+      duration_ms: 0.481359
+      type: 'test'
+      ...
+    1..6
+ok 12 - RT-005: Complete recursive assertValidReportSchema validation
+  ---
+  duration_ms: 2.511973
+  type: 'suite'
+  ...
+# Subtest: RT-006: Delayed resource acquisition tracking and late disposal
+    # Subtest: disposes late-created browser when launch resolves after stage timeout and reports UNCERTAIN if unresolved at grace
+    ok 1 - disposes late-created browser when launch resolves after stage timeout and reports UNCERTAIN if unresolved at grace
+      ---
+      duration_ms: 163.370946
+      type: 'test'
+      ...
+    # Subtest: disposes late-created workspace when workspace creation resolves after timeout
+    ok 2 - disposes late-created workspace when workspace creation resolves after timeout
+      ---
+      duration_ms: 183.755904
+      type: 'test'
+      ...
+    1..2
+ok 13 - RT-006: Delayed resource acquisition tracking and late disposal
+  ---
+  duration_ms: 348.303283
+  type: 'suite'
+  ...
+# Subtest: RT-007: Artifact verification error classification
+    # Subtest: classifies actual byte modification as FAIL / ARTIFACT_CHANGED
+    ok 1 - classifies actual byte modification as FAIL / ARTIFACT_CHANGED
+      ---
+      duration_ms: 983.543139
+      type: 'test'
+      ...
+    # Subtest: classifies confirmed artifact removal (ENOENT) as FAIL / ARTIFACT_CHANGED
+    ok 2 - classifies confirmed artifact removal (ENOENT) as FAIL / ARTIFACT_CHANGED
+      ---
+      duration_ms: 914.822517
+      type: 'test'
+      ...
+    # Subtest: classifies unreadable artifact (EACCES) as UNVERIFIED / INTERNAL_ERROR, not ARTIFACT_CHANGED (POSIX chmod check)
+    ok 3 - classifies unreadable artifact (EACCES) as UNVERIFIED / INTERNAL_ERROR, not ARTIFACT_CHANGED (POSIX chmod check)
+      ---
+      duration_ms: 917.308839
+      type: 'test'
+      ...
+    # Subtest: classifies artifact-integrity timeout as UNVERIFIED / TIMEOUT (and preserves prior FAIL precedence)
+    ok 4 - classifies artifact-integrity timeout as UNVERIFIED / TIMEOUT (and preserves prior FAIL precedence)
+      ---
+      duration_ms: 5813.260775
+      type: 'test'
+      ...
+    1..4
+ok 14 - RT-007: Artifact verification error classification
+  ---
+  duration_ms: 8629.535977
+  type: 'suite'
+  ...
+# Subtest: RT-008: Absolute per-stage deadlines and late network-policy reconciliation
+    # Subtest: enforces shared absolute deadline across multiple awaited ops in one stage (target-pristine)
+    ok 1 - enforces shared absolute deadline across multiple awaited ops in one stage (target-pristine)
+      ---
+      duration_ms: 1610.354615
+      type: 'test'
+      ...
+    # Subtest: reconciles late-arriving network-policy event before producing final report
+    ok 2 - reconciles late-arriving network-policy event before producing final report
+      ---
+      duration_ms: 849.014982
+      type: 'test'
+      ...
+    1..2
+ok 15 - RT-008: Absolute per-stage deadlines and late network-policy reconciliation
+  ---
+  duration_ms: 2459.889757
+  type: 'suite'
+  ...
+# Subtest: RT-010: Fail-closed config introspection (revoked Proxy & throwing traps)
+    # Subtest: returns UNVERIFIED INVALID_CONFIG for revoked Proxy without acquiring resources
+    ok 1 - returns UNVERIFIED INVALID_CONFIG for revoked Proxy without acquiring resources
+      ---
+      duration_ms: 8.724061
+      type: 'test'
+      ...
+    # Subtest: returns UNVERIFIED INVALID_CONFIG for Proxy with throwing getPrototypeOf and getOwnPropertyDescriptor traps
+    ok 2 - returns UNVERIFIED INVALID_CONFIG for Proxy with throwing getPrototypeOf and getOwnPropertyDescriptor traps
+      ---
+      duration_ms: 7.064601
+      type: 'test'
+      ...
+    1..2
+ok 16 - RT-010: Fail-closed config introspection (revoked Proxy & throwing traps)
+  ---
+  duration_ms: 16.671533
+  type: 'suite'
+  ...
+# Subtest: RT-011: Hardened assertValidReportSchema structural & domain invariants
+    # Subtest: rejects PASS report with browser: null
+    ok 1 - rejects PASS report with browser: null
+      ---
+      duration_ms: 0.756473
+      type: 'test'
+      ...
+    # Subtest: rejects coverage counts exceeding Phase A hard limits (1000/100/2000)
+    ok 2 - rejects coverage counts exceeding Phase A hard limits (1000/100/2000)
+      ---
+      duration_ms: 0.447467
+      type: 'test'
+      ...
+    # Subtest: rejects accessor-backed, sparse, or custom-property stages/findings arrays without invoking getters
+    ok 3 - rejects accessor-backed, sparse, or custom-property stages/findings arrays without invoking getters
+      ---
+      duration_ms: 0.634445
+      type: 'test'
+      ...
+    # Subtest: rejects truncated FAIL report with all NOT_RUN stages and 101 TIMEOUT findings
+    ok 4 - rejects truncated FAIL report with all NOT_RUN stages and 101 TIMEOUT findings
+      ---
+      duration_ms: 0.337614
+      type: 'test'
+      ...
+    # Subtest: accepts genuine truncated FAIL report produced from >100 missing records
+    ok 5 - accepts genuine truncated FAIL report produced from >100 missing records
+      ---
+      duration_ms: 0.609516
+      type: 'test'
+      ...
+    1..5
+ok 17 - RT-011: Hardened assertValidReportSchema structural & domain invariants
+  ---
+  duration_ms: 3.163241
+  type: 'suite'
+  ...
+# Subtest: RT-012: Monotonic absolute deadlines & hung guard installation (unit/orchestration doubles)
+    # Subtest: flags finite synchronous 100ms seed exceeding 50ms deadline as UNVERIFIED TIMEOUT and skips inspect
+    ok 1 - flags finite synchronous 100ms seed exceeding 50ms deadline as UNVERIFIED TIMEOUT and skips inspect
+      ---
+      duration_ms: 112.576221
+      type: 'test'
+      ...
+    # Subtest: bounds hung guard installation (context.route) with stage deadline and marks cleanup UNCERTAIN
+    ok 2 - bounds hung guard installation (context.route) with stage deadline and marks cleanup UNCERTAIN
+      ---
+      duration_ms: 63.471086
+      type: 'test'
+      ...
+    # Subtest: enforces monotonic fake-clock overrun after synchronous observation validation
+    ok 3 - enforces monotonic fake-clock overrun after synchronous observation validation
+      ---
+      duration_ms: 2.686561
+      type: 'test'
+      ...
+    1..3
+ok 18 - RT-012: Monotonic absolute deadlines & hung guard installation (unit/orchestration doubles)
+  ---
+  duration_ms: 179.130085
+  type: 'suite'
+  ...
+# Subtest: RT-013: Unresolved bounded async operations tracked through cleanup (unit/orchestration doubles)
+    # Subtest: reports cleanup UNCERTAIN + CLEANUP_FAILED when timed-out async seed is still unresolved at report
+    ok 1 - reports cleanup UNCERTAIN + CLEANUP_FAILED when timed-out async seed is still unresolved at report
+      ---
+      duration_ms: 206.298676
+      type: 'test'
+      ...
+    # Subtest: consumes late rejection from timed-out async adapter operation without unhandledRejection
+    ok 2 - consumes late rejection from timed-out async adapter operation without unhandledRejection
+      ---
+      duration_ms: 187.816515
+      type: 'test'
+      ...
+    # Subtest: reports cleanup UNCERTAIN when context.close() throws during finalize
+    ok 3 - reports cleanup UNCERTAIN when context.close() throws during finalize
+      ---
+      duration_ms: 3.11991
+      type: 'test'
+      ...
+    1..3
+ok 19 - RT-013: Unresolved bounded async operations tracked through cleanup (unit/orchestration doubles)
+  ---
+  duration_ms: 397.68735
+  type: 'suite'
+  ...
+# Subtest: RT-015: Loopback guard proxy credentialed URL, hop-by-hop header stripping, and CONNECT blocking
+    # Subtest: blocks credentialed URLs on allowed origin with 403 and zero upstream hits, and strips hop-by-hop headers
+    ok 1 - blocks credentialed URLs on allowed origin with 403 and zero upstream hits, and strips hop-by-hop headers
+      ---
+      duration_ms: 24.905914
+      type: 'test'
+      ...
+    1..1
+ok 20 - RT-015: Loopback guard proxy credentialed URL, hop-by-hop header stripping, and CONNECT blocking
+  ---
+  duration_ms: 25.760125
+  type: 'suite'
+  ...
+# Subtest: RT-016: O_NOFOLLOW + bounded chunked read artifact verification
+    # Subtest: rejects symlinks and oversized artifacts via bounded handle reads
+    ok 1 - rejects symlinks and oversized artifacts via bounded handle reads
+      ---
+      duration_ms: 26.438133
+      type: 'test'
+      ...
+    1..1
+ok 21 - RT-016: O_NOFOLLOW + bounded chunked read artifact verification
+  ---
+  duration_ms: 26.63924
+  type: 'suite'
+  ...
+# Subtest: RT-017: Normative stage progression, (stage, code) correspondence, and UNVERIFIED finding invariants
+    # Subtest: rejects impossible stage progression (running stages after halting or NOT_RUN stages)
+    ok 1 - rejects impossible stage progression (running stages after halting or NOT_RUN stages)
+      ---
+      duration_ms: 1.647431
+      type: 'test'
+      ...
+    # Subtest: rejects impossible (stage, code) pairs and untruncated UNVERIFIED stages with no findings
+    ok 2 - rejects impossible (stage, code) pairs and untruncated UNVERIFIED stages with no findings
+      ---
+      duration_ms: 0.489199
+      type: 'test'
+      ...
+    1..2
+ok 22 - RT-017: Normative stage progression, (stage, code) correspondence, and UNVERIFIED finding invariants
+  ---
+  duration_ms: 2.310505
+  type: 'suite'
+  ...
+# Subtest: RT-018: Proxy-safe & subclass-safe array/Uint8Array validation without throwing
+    # Subtest: rejects revoked Proxy arrays and Proxy-wrapped Uint8Array without throwing
+    ok 1 - rejects revoked Proxy arrays and Proxy-wrapped Uint8Array without throwing
+      ---
+      duration_ms: 1.253505
+      type: 'test'
+      ...
+    1..1
+ok 23 - RT-018: Proxy-safe & subclass-safe array/Uint8Array validation without throwing
+  ---
+  duration_ms: 1.556836
+  type: 'suite'
+  ...
+# Subtest: T23: report redaction, deterministic ordering, cap, and verdict precedence
+    # Subtest: caps findings at 100 with accurate findingCount and truncated flag and deterministic order
+    ok 1 - caps findings at 100 with accurate findingCount and truncated flag and deterministic order
+      ---
+      duration_ms: 8.554802
+      type: 'test'
+      ...
+    # Subtest: redacts unsafe caseId and never leaks sentinel raw payloads or paths
+    ok 2 - redacts unsafe caseId and never leaks sentinel raw payloads or paths
+      ---
+      duration_ms: 0.34169
+      type: 'test'
+      ...
+    # Subtest: maps verdicts to exact exit codes 0/1/2 and enforces FAIL > UNVERIFIED > PASS
+    ok 3 - maps verdicts to exact exit codes 0/1/2 and enforces FAIL > UNVERIFIED > PASS
+      ---
+      duration_ms: 0.25286
+      type: 'test'
+      ...
+    1..3
+ok 24 - T23: report redaction, deterministic ordering, cap, and verdict precedence
+  ---
+  duration_ms: 12.19504
+  type: 'suite'
+  ...
+# Subtest: T06: validateObservation rejects invalid/missing arrays and bad types
+    # Subtest: rejects missing records array
+    ok 1 - rejects missing records array
+      ---
+      duration_ms: 1.017874
+      type: 'test'
+      ...
+    # Subtest: rejects missing attachments array
+    ok 2 - rejects missing attachments array
+      ---
+      duration_ms: 0.136996
+      type: 'test'
+      ...
+    # Subtest: rejects missing relations array
+    ok 3 - rejects missing relations array
+      ---
+      duration_ms: 0.105173
+      type: 'test'
+      ...
+    # Subtest: rejects unexpected top-level keys
+    ok 4 - rejects unexpected top-level keys
+      ---
+      duration_ms: 0.115011
+      type: 'test'
+      ...
+    # Subtest: rejects non-Uint8Array attachment bytes
+    ok 5 - rejects non-Uint8Array attachment bytes
+      ---
+      duration_ms: 0.555376
+      type: 'test'
+      ...
+    # Subtest: rejects SharedArrayBuffer-backed attachment bytes
+    ok 6 - rejects SharedArrayBuffer-backed attachment bytes
+      ---
+      duration_ms: 0.251641
+      type: 'test'
+      ...
+    # Subtest: defensively copies validated attachment bytes and fields against post-validation mutation
+    ok 7 - defensively copies validated attachment bytes and fields against post-validation mutation
+      ---
+      duration_ms: 0.255809
+      type: 'test'
+      ...
+    1..7
+ok 25 - T06: validateObservation rejects invalid/missing arrays and bad types
+  ---
+  duration_ms: 3.3961
+  type: 'suite'
+  ...
+# Subtest: T16: validateExpected rejects malformed expected inputs (separate cases)
+    # Subtest: accepts valid independent fixture expected.json
+    ok 1 - accepts valid independent fixture expected.json
+      ---
+      duration_ms: 7.821585
+      type: 'test'
+      ...
+    # Subtest: rejects duplicate expected record identity
+    ok 2 - rejects duplicate expected record identity
+      ---
+      duration_ms: 0.906038
+      type: 'test'
+      ...
+    # Subtest: rejects duplicate expected attachment id
+    ok 3 - rejects duplicate expected attachment id
+      ---
+      duration_ms: 0.898481
+      type: 'test'
+      ...
+    # Subtest: rejects duplicate expected relation
+    ok 4 - rejects duplicate expected relation
+      ---
+      duration_ms: 1.080741
+      type: 'test'
+      ...
+    # Subtest: rejects NaN in fields
+    ok 5 - rejects NaN in fields
+      ---
+      duration_ms: 0.639496
+      type: 'test'
+      ...
+    # Subtest: rejects Infinity in fields
+    ok 6 - rejects Infinity in fields
+      ---
+      duration_ms: 1.205393
+      type: 'test'
+      ...
+    # Subtest: rejects non-safe integer number in fields
+    ok 7 - rejects non-safe integer number in fields
+      ---
+      duration_ms: 0.566131
+      type: 'test'
+      ...
+    # Subtest: rejects negative zero (-0) in fields
+    ok 8 - rejects negative zero (-0) in fields
+      ---
+      duration_ms: 0.566074
+      type: 'test'
+      ...
+    # Subtest: accepts finite non-integer float in fields
+    ok 9 - accepts finite non-integer float in fields
+      ---
+      duration_ms: 0.829227
+      type: 'test'
+      ...
+    # Subtest: rejects cyclic object reference
+    ok 10 - rejects cyclic object reference
+      ---
+      duration_ms: 0.986074
+      type: 'test'
+      ...
+    # Subtest: rejects sparse array
+    ok 11 - rejects sparse array
+      ---
+      duration_ms: 0.679945
+      type: 'test'
+      ...
+    # Subtest: rejects accessor property (getter)
+    ok 12 - rejects accessor property (getter)
+      ---
+      duration_ms: 0.554418
+      type: 'test'
+      ...
+    # Subtest: rejects dangerous key __proto__
+    ok 13 - rejects dangerous key __proto__
+      ---
+      duration_ms: 0.602174
+      type: 'test'
+      ...
+    # Subtest: rejects dangerous key constructor
+    ok 14 - rejects dangerous key constructor
+      ---
+      duration_ms: 0.658966
+      type: 'test'
+      ...
+    # Subtest: rejects dangerous key prototype
+    ok 15 - rejects dangerous key prototype
+      ---
+      duration_ms: 0.504898
+      type: 'test'
+      ...
+    # Subtest: rejects Date and BigInt and undefined
+    ok 16 - rejects Date and BigInt and undefined
+      ---
+      duration_ms: 0.806992
+      type: 'test'
+      ...
+    # Subtest: rejects dangling expected attachment owner
+    ok 17 - rejects dangling expected attachment owner
+      ---
+      duration_ms: 0.662964
+      type: 'test'
+      ...
+    # Subtest: rejects dangling expected relation reference
+    ok 18 - rejects dangling expected relation reference
+      ---
+      duration_ms: 0.561048
+      type: 'test'
+      ...
+    # Subtest: rejects empty expected records or attachments in Phase A
+    ok 19 - rejects empty expected records or attachments in Phase A
+      ---
+      duration_ms: 0.61719
+      type: 'test'
+      ...
+    1..19
+ok 26 - T16: validateExpected rejects malformed expected inputs (separate cases)
+  ---
+  duration_ms: 22.067343
+  type: 'suite'
+  ...
+# Subtest: T17: origin and config validation rejects noncanonical/remote origins before browser launch
+    # Subtest: rejects invalid origin: https://127.0.0.1:4173
+    ok 1 - rejects invalid origin: https://127.0.0.1:4173
+      ---
+      duration_ms: 0.394261
+      type: 'test'
+      ...
+    # Subtest: rejects invalid origin: https://example.com
+    ok 2 - rejects invalid origin: https://example.com
+      ---
+      duration_ms: 0.086074
+      type: 'test'
+      ...
+    # Subtest: rejects invalid origin: http://example.com:8080
+    ok 3 - rejects invalid origin: http://example.com:8080
+      ---
+      duration_ms: 0.046574
+      type: 'test'
+      ...
+    # Subtest: rejects invalid origin: http://localhost:8080
+    ok 4 - rejects invalid origin: http://localhost:8080
+      ---
+      duration_ms: 0.030617
+      type: 'test'
+      ...
+    # Subtest: rejects invalid origin: http://127.0.0.2:8080
+    ok 5 - rejects invalid origin: http://127.0.0.2:8080
+      ---
+      duration_ms: 0.027498
+      type: 'test'
+      ...
+    # Subtest: rejects invalid origin: http://[::1]:8080
+    ok 6 - rejects invalid origin: http://[::1]:8080
+      ---
+      duration_ms: 0.028056
+      type: 'test'
+      ...
+    # Subtest: rejects invalid origin: http://user:pass@127.0.0.1:8080
+    ok 7 - rejects invalid origin: http://user:pass@127.0.0.1:8080
+      ---
+      duration_ms: 0.028848
+      type: 'test'
+      ...
+    # Subtest: rejects invalid origin: http://127.0.0.1:80
+    ok 8 - rejects invalid origin: http://127.0.0.1:80
+      ---
+      duration_ms: 0.032418
+      type: 'test'
+      ...
+    # Subtest: rejects invalid origin: http://127.0.0.1:08080
+    ok 9 - rejects invalid origin: http://127.0.0.1:08080
+      ---
+      duration_ms: 0.104509
+      type: 'test'
+      ...
+    # Subtest: rejects invalid origin: http://127.0.0.1:8080/
+    ok 10 - rejects invalid origin: http://127.0.0.1:8080/
+      ---
+      duration_ms: 0.038797
+      type: 'test'
+      ...
+    # Subtest: rejects invalid origin: http://127.0.0.1:8080/app
+    ok 11 - rejects invalid origin: http://127.0.0.1:8080/app
+      ---
+      duration_ms: 0.029965
+      type: 'test'
+      ...
+    # Subtest: rejects invalid origin: http://127.0.0.1
+    ok 12 - rejects invalid origin: http://127.0.0.1
+      ---
+      duration_ms: 0.028111
+      type: 'test'
+      ...
+    # Subtest: rejects invalid origin: http://127.0.0.1:70000
+    ok 13 - rejects invalid origin: http://127.0.0.1:70000
+      ---
+      duration_ms: 0.031237
+      type: 'test'
+      ...
+    # Subtest: accepts canonical literal loopback origin with explicit non-default port
+    ok 14 - accepts canonical literal loopback origin with explicit non-default port
+      ---
+      duration_ms: 0.106209
+      type: 'test'
+      ...
+    # Subtest: rejects syntheticOnly !== true and invalid caseId
+    ok 15 - rejects syntheticOnly !== true and invalid caseId
+      ---
+      duration_ms: 3.862787
+      type: 'test'
+      ...
+    # Subtest: runRecovery returns UNVERIFIED INVALID_CONFIG before launching browser
+    ok 16 - runRecovery returns UNVERIFIED INVALID_CONFIG before launching browser
+      ---
+      duration_ms: 2.382534
+      type: 'test'
+      ...
+    1..16
+ok 27 - T17: origin and config validation rejects noncanonical/remote origins before browser launch
+  ---
+  duration_ms: 7.616626
+  type: 'suite'
+  ...
+# Subtest: T20: resource bounds enforced on expected and observation
+    # Subtest: rejects > 1,000 records
+    ok 1 - rejects > 1,000 records
+      ---
+      duration_ms: 1.541721
+      type: 'test'
+      ...
+    # Subtest: rejects attachment > 1 MiB in observation
+    ok 2 - rejects attachment > 1 MiB in observation
+      ---
+      duration_ms: 0.324811
+      type: 'test'
+      ...
+    # Subtest: rejects string > 16 KiB
+    ok 3 - rejects string > 16 KiB
+      ---
+      duration_ms: 0.818268
+      type: 'test'
+      ...
+    # Subtest: rejects nesting depth > 16
+    ok 4 - rejects nesting depth > 16
+      ---
+      duration_ms: 0.659494
+      type: 'test'
+      ...
+    # Subtest: rejects serialized manifest > 1 MiB
+    ok 5 - rejects serialized manifest > 1 MiB
+      ---
+      duration_ms: 4.893567
+      type: 'test'
+      ...
+    1..5
+ok 28 - T20: resource bounds enforced on expected and observation
+  ---
+  duration_ms: 8.519448
+  type: 'suite'
+  ...
+1..28
+# tests 116
+# suites 28
+# pass 116
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17689.115032

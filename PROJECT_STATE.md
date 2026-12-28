@@ -1,0 +1,5 @@
+# Public source development preview
+
+RoundTrip 0.1.0-alpha.6. The owner approved the public source preview under MIT on 2026-12-28. The original supplied Apache-2.0 license text remains preserved at [docs/historical/ORIGINAL-APACHE-LICENSE.txt](docs/historical/ORIGINAL-APACHE-LICENSE.txt). Historical notes and evidence describe earlier candidate checkpoints. The optional RecallForge upstream notice and all dependency licenses remain separate.
+
+Before this public integration, exact final runtime focused controls passed 27/27 and 6/6. Locked Node 22 and 24 full runs on the prior integrated source returned 140/148 unit and 1/43 integration because the pinned genuine browser was unavailable. The installed offline tarball smoke passed; browser NOT_RUN. Do not interpret this source preview as a verified export/restore implementation on actual browsers. Hosted Windows/Ubuntu, genuine browser integration, independent app feedback, package name and registry release remain pending. Package licensing metadata and documentation changes require renewed package verification.

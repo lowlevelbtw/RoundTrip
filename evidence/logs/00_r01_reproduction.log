@@ -1,0 +1,6 @@
+=== r01 BEFORE-FIX REPRODUCTION PROBES ===
+RT-001 r01 has chromiumSandbox:true -> false
+RT-002 r01 verdict: UNVERIFIED prohibited sinkHits (expected 0): 1
+RT-003 r01 observation bytes: 1637647 validateObservation.ok (expected false): true
+RT-004 r01 getterCalls (expected 0): 1 outcome (expected UNVERIFIED report): REJECTED: boom-getter
+RT-005 r01 bogus PASS report accepted (expected false): true

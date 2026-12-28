@@ -1,0 +1,10 @@
+{
+  "format": "roundtrip-fixture-backup-v1",
+  "records": [
+    {"collection": "notebooks", "id": "n-phaseb-bad", "fields": {"title": "Synthetic rejected prefix"}}
+  ],
+  "attachments": [],
+  "relations": [
+    {"from": {"collection": "notebooks", "id": "n-phaseb-bad"}, "kind": "links-to", "to": {"collection": "notes", "id": "missing-on-purpose"}}
+  ]
+}

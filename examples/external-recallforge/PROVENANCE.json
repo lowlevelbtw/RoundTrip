@@ -1,0 +1,21 @@
+{
+  "upstream": "https://github.com/DagerottDev/RecallForge",
+  "commit": "39694f1803f20b6ee49ffe6b8eb05cab5a123428",
+  "license": "MIT",
+  "licenseSha256": "f1fa3901530cb1b5864613c2b1447fc3c8bff4582e07b8f1a289dfc88d241609",
+  "distribution": {
+    "path": "mcq-exam-website/index.html",
+    "gitBlob": "ee9d5e8f9eea3902cb08c2f1e0429f185937b690",
+    "bytes": 5120336,
+    "sha256": "e7489e38b674a1b131c6d7b48e0860ba53b02a537fbf43a3124073f3d8116eb4"
+  },
+  "sourceInspectionSha256": {
+    "src/core/backup.js": "215cea148168ef4a3098d06633f58a2e19fcb6cfdfe87daa20ba5ec3f583dcb6",
+    "src/core/workspace.js": "f046e2f00e7bd80f93f168f4121a7921c692d3d025474cc8be4c6500d714fa11",
+    "src/core/exam-engine.js": "22e2c3753590ce61540266825671e58c36cfac809ecede2bd0cf39f2d1eb6871",
+    "src/core/usage-analytics.js": "b64a2053130bacf5228d0f11a6d363ab708b07efc558ff22c823f6ffbf188ade",
+    "src/workspace-ui.js": "9e58ff7b766b87451dd5936dc4ce3f04e303873779f11f7a0b9e8c5560788ae3",
+    "src/core/confirm.js": "09a7c9c12debb0cf28e4c7fe77db179972505d045644ca72ce223b22a0565346"
+  },
+  "browserStatus": "BLOCKED_NOT_EXECUTED"
+}

@@ -1,0 +1,14 @@
+old getter: UNVERIFIED 0
+proxy: resolved
+oversized: 1638796 false
+null-browser PASS rejected PASS verdict requires a non-null browser version
+over-limit PASS rejected Report.coverage counts exceed Phase A hard limits
+accessor-backed stages rejected Report.stages[0] must be a plain enumerable data element
+stage getter calls: 0
+truncated FAIL with all NOT_RUN stages rejected Report.findings[0] references NOT_RUN stage "source-pristine"
+finite synchronous deadline overrun: seed= UNVERIFIED subsequent inspect= 0 verdict= UNVERIFIED
+pending adapter operation at report: false cleanup= UNCERTAIN verdict= UNVERIFIED
+late adapter operation completed: true
+route handler /start {"continued":true} SOURCE_NOT_PRISTINE
+route handler /conditional {"continued":true} SOURCE_NOT_PRISTINE
+local HTTP hits []

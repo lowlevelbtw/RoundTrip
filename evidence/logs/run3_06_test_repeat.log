@@ -1,0 +1,201 @@
+
+> roundtrip-sdk@0.1.0-alpha.4 test:repeat
+> node build/test/integration/repeat.js
+
+{
+  "repeatRuns": 3,
+  "cases": 3,
+  "totalExecutions": 9,
+  "allDeterministic": true,
+  "results": [
+    {
+      "mode": "healthy",
+      "run": 1,
+      "verdict": "PASS",
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "mode": "healthy",
+      "run": 2,
+      "verdict": "PASS",
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "mode": "healthy",
+      "run": 3,
+      "verdict": "PASS",
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "mode": "drop-record",
+      "run": 1,
+      "verdict": "FAIL",
+      "findingCount": 6,
+      "findings": [
+        {
+          "stage": "target-after",
+          "code": "DANGLING_REFERENCE",
+          "ordinal": 2
+        },
+        {
+          "stage": "target-after",
+          "code": "DANGLING_REFERENCE",
+          "ordinal": 3
+        },
+        {
+          "stage": "target-after",
+          "code": "MISSING_RECORD",
+          "ordinal": 1
+        },
+        {
+          "stage": "target-reload",
+          "code": "DANGLING_REFERENCE",
+          "ordinal": 2
+        },
+        {
+          "stage": "target-reload",
+          "code": "DANGLING_REFERENCE",
+          "ordinal": 3
+        },
+        {
+          "stage": "target-reload",
+          "code": "MISSING_RECORD",
+          "ordinal": 1
+        }
+      ]
+    },
+    {
+      "mode": "drop-record",
+      "run": 2,
+      "verdict": "FAIL",
+      "findingCount": 6,
+      "findings": [
+        {
+          "stage": "target-after",
+          "code": "DANGLING_REFERENCE",
+          "ordinal": 2
+        },
+        {
+          "stage": "target-after",
+          "code": "DANGLING_REFERENCE",
+          "ordinal": 3
+        },
+        {
+          "stage": "target-after",
+          "code": "MISSING_RECORD",
+          "ordinal": 1
+        },
+        {
+          "stage": "target-reload",
+          "code": "DANGLING_REFERENCE",
+          "ordinal": 2
+        },
+        {
+          "stage": "target-reload",
+          "code": "DANGLING_REFERENCE",
+          "ordinal": 3
+        },
+        {
+          "stage": "target-reload",
+          "code": "MISSING_RECORD",
+          "ordinal": 1
+        }
+      ]
+    },
+    {
+      "mode": "drop-record",
+      "run": 3,
+      "verdict": "FAIL",
+      "findingCount": 6,
+      "findings": [
+        {
+          "stage": "target-after",
+          "code": "DANGLING_REFERENCE",
+          "ordinal": 2
+        },
+        {
+          "stage": "target-after",
+          "code": "DANGLING_REFERENCE",
+          "ordinal": 3
+        },
+        {
+          "stage": "target-after",
+          "code": "MISSING_RECORD",
+          "ordinal": 1
+        },
+        {
+          "stage": "target-reload",
+          "code": "DANGLING_REFERENCE",
+          "ordinal": 2
+        },
+        {
+          "stage": "target-reload",
+          "code": "DANGLING_REFERENCE",
+          "ordinal": 3
+        },
+        {
+          "stage": "target-reload",
+          "code": "MISSING_RECORD",
+          "ordinal": 1
+        }
+      ]
+    },
+    {
+      "mode": "corrupt-attachment",
+      "run": 1,
+      "verdict": "FAIL",
+      "findingCount": 2,
+      "findings": [
+        {
+          "stage": "target-after",
+          "code": "ATTACHMENT_MISMATCH",
+          "ordinal": 1
+        },
+        {
+          "stage": "target-reload",
+          "code": "ATTACHMENT_MISMATCH",
+          "ordinal": 1
+        }
+      ]
+    },
+    {
+      "mode": "corrupt-attachment",
+      "run": 2,
+      "verdict": "FAIL",
+      "findingCount": 2,
+      "findings": [
+        {
+          "stage": "target-after",
+          "code": "ATTACHMENT_MISMATCH",
+          "ordinal": 1
+        },
+        {
+          "stage": "target-reload",
+          "code": "ATTACHMENT_MISMATCH",
+          "ordinal": 1
+        }
+      ]
+    },
+    {
+      "mode": "corrupt-attachment",
+      "run": 3,
+      "verdict": "FAIL",
+      "findingCount": 2,
+      "findings": [
+        {
+          "stage": "target-after",
+          "code": "ATTACHMENT_MISMATCH",
+          "ordinal": 1
+        },
+        {
+          "stage": "target-reload",
+          "code": "ATTACHMENT_MISMATCH",
+          "ordinal": 1
+        }
+      ]
+    }
+  ]
+}

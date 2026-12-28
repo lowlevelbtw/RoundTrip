@@ -1,0 +1,45 @@
+{
+  "records": [
+    {
+      "collection": "sources",
+      "id": "rt-text-001",
+      "fields": {
+        "name": "roundtrip-synthetic.txt",
+        "type": "text/plain",
+        "size": 60,
+        "hash": "bef3ab2d8a780657ce6ff2a844ae67b6caf17a7de9e9be02ee31a78843588a12"
+      }
+    },
+    {
+      "collection": "sources",
+      "id": "rt-png-001",
+      "fields": {
+        "name": "roundtrip-pixel.png",
+        "type": "image/png",
+        "size": 70,
+        "hash": "9c127e2a8ca5a68ff7618f18f2ddcbe883902fbd95f9d2d912ac48647d427a6e"
+      }
+    }
+  ],
+  "attachments": [
+    {
+      "id": "rt-text-001",
+      "owner": {
+        "collection": "sources",
+        "id": "rt-text-001"
+      },
+      "size": 60,
+      "sha256": "bef3ab2d8a780657ce6ff2a844ae67b6caf17a7de9e9be02ee31a78843588a12"
+    },
+    {
+      "id": "rt-png-001",
+      "owner": {
+        "collection": "sources",
+        "id": "rt-png-001"
+      },
+      "size": 70,
+      "sha256": "9c127e2a8ca5a68ff7618f18f2ddcbe883902fbd95f9d2d912ac48647d427a6e"
+    }
+  ],
+  "relations": []
+}

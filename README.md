@@ -1,2 +1,56 @@
-# RoundTrip
-A developer toolkit for verifying backup and restore integrity, detecting silent data loss, and testing whether application data survives a complete export–import round trip.
+# RoundTrip (working name)
+
+**Public source development preview: v0.1.0-alpha.6.** MIT licensed; not a registry release.
+Registry/trademark clearance and independent release approval are outstanding.
+
+RoundTrip is a local-first recovery-contract SDK (TypeScript ESM and Playwright).
+Seed synthetic data in an isolated application, perform the actual export and
+import UI workflow, inspect the restored state independently and compare exact
+records, relationships and attachment bytes. Results distinguish PASS, confirmed
+FAIL and UNVERIFIED evidence or unavailable execution.
+
+It does not back up user data or guarantee recoverability; no production accounts,
+remote backends or real user data are supported.
+
+## Local development
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund --cache .npm-cache
+npm audit --package-lock-only --audit-level=high
+npm run typecheck
+npm run build
+npm run test:consumer-install
+npm run test:watchdog
+npx --no-install playwright install chromium
+npm run test:unit
+npm run test:integration
+npm run test:repeat
+npm run test:consumer
+```
+
+Examples (PASS=0, FAIL=1, UNVERIFIED=2):
+
+```sh
+node scripts/packed-example.mjs healthy
+node scripts/packed-example.mjs drop-record
+node scripts/packed-example.mjs corrupt-attachment
+node scripts/watchdog.mjs healthy
+```
+
+The packed example also runs from a genuine installed local tarball. The Linux
+supervisor is limited to the fixed synthetic modes; unsupported Windows process
+group supervision returns UNVERIFIED. Missing Chromium never counts as a real
+browser PASS. See [distribution gates](docs/DISTRIBUTION.md) for the install-only
+and full consumer test distinction.
+
+## API
+
+The root ESM package exports `runRecovery(config: CaseConfig)`, snapshot comparison,
+validation, report validation and verdict exit-code mapping. `runRecoveryContract(config: RecoveryContractConfig)` adds explicit synthetic malformed-rejection, historical-import and duplicate-import contracts, with separate `assertValidRecoveryContractReport` validation. See [Phase B contracts](docs/PHASE_B_CONTRACTS.md) for the exact adapter outcome and fixture requirements.
+
+The current development checkpoint does not establish genuine browser recovery: pinned Chromium installation was blocked here. The historical fixture is a documented synthetic old-format specimen, not a verified old-browser export. See
+[limitations](docs/LIMITATIONS.md) and [security boundaries](SECURITY.md) and [locked dependency inventory](docs/DEPENDENCIES.md) before use.
+
+## Optional independent-app candidate (source checkout only)
+
+The [RecallForge adapter](examples/external-recallforge/README.md) targets a pinned independent MIT-licensed local app. Only adapter source, synthetic fixtures and provenance are included; its upstream HTML is not vendored and acquisition is explicit and optional. No mandatory network step is introduced. Real Chromium execution and independent user feedback are still pending T33/G5. This optional source example is excluded from the SDK tarball.

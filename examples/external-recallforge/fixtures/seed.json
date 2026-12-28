@@ -1,0 +1,34 @@
+{
+  "type": "examengine-backup",
+  "backupVersion": 1,
+  "appVersion": "2.1.1",
+  "exportedAt": "2026-01-01T00:00:00.000Z",
+  "data": {
+    "packs": [],
+    "drafts": [],
+    "sources": [
+      {
+        "id": "rt-text-001",
+        "name": "roundtrip-synthetic.txt",
+        "type": "text/plain",
+        "size": 60,
+        "hash": "bef3ab2d8a780657ce6ff2a844ae67b6caf17a7de9e9be02ee31a78843588a12",
+        "data": "Um91bmRUcmlwIFQzMyBzeW50aGV0aWMgb25seQrgpKjgpK7gpLjgpY3gpKTgpYcgY2FmZcyBIPCfp6oK"
+      },
+      {
+        "id": "rt-png-001",
+        "name": "roundtrip-pixel.png",
+        "type": "image/png",
+        "size": 70,
+        "hash": "9c127e2a8ca5a68ff7618f18f2ddcbe883902fbd95f9d2d912ac48647d427a6e",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgbPj/HwAEhgKAkD9MMQAAAABJRU5ErkJggg=="
+      }
+    ],
+    "attempts": [],
+    "review": [],
+    "notebook": [],
+    "session": null,
+    "preferences": {},
+    "meta": {}
+  }
+}

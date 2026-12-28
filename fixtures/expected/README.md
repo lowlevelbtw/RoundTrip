@@ -1,0 +1,2 @@
+# Initial independent oracle
+Original synthetic fixture authored for this handoff. `expected.json` is the explicit expectation; `attachment.bin` is its raw binary input. Seed independently through app UI/test setup; do not use expected.json as the inspector result or derive it from backup. Variants in T02/T03 change the app importer, not the oracle. Additional tests create separate expected states for empty attachment, identity collision and malformed state. These are inputs, not tests or verified execution results.

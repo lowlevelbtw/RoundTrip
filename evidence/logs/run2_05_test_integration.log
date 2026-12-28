@@ -1,0 +1,246 @@
+
+> roundtrip-sdk@0.1.0-alpha.4 test:integration
+> node --test build/test/integration/*.test.js
+
+TAP version 13
+# Subtest: Phase A browser integration matrix (real Chromium, zero browser mocks)
+    # Subtest: T01: healthy app, genuine export/import, target reload -> PASS with all stages PASS
+    ok 1 - T01: healthy app, genuine export/import, target reload -> PASS with all stages PASS
+      ---
+      duration_ms: 984.429189
+      type: 'test'
+      ...
+    # Subtest: T02: import drops a record -> FAIL MISSING_RECORD
+    ok 2 - T02: import drops a record -> FAIL MISSING_RECORD
+      ---
+      duration_ms: 879.037278
+      type: 'test'
+      ...
+    # Subtest: T03: attachment bytes altered, same length -> FAIL ATTACHMENT_MISMATCH
+    ok 3 - T03: attachment bytes altered, same length -> FAIL ATTACHMENT_MISMATCH
+      ---
+      duration_ms: 922.374084
+      type: 'test'
+      ...
+    # Subtest: T04: source seed missing a record -> FAIL before export (export NOT_RUN)
+    ok 4 - T04: source seed missing a record -> FAIL before export (export NOT_RUN)
+      ---
+      duration_ms: 480.057797
+      type: 'test'
+      ...
+    # Subtest: T05: target pre-populated -> FAIL TARGET_NOT_PRISTINE; import NOT_RUN
+    ok 5 - T05: target pre-populated -> FAIL TARGET_NOT_PRISTINE; import NOT_RUN
+      ---
+      duration_ms: 753.73257
+      type: 'test'
+      ...
+    # Subtest: T06 (browser E2E): inspector returns invalid/missing arrays -> UNVERIFIED INVALID_OBSERVATION
+    ok 6 - T06 (browser E2E): inspector returns invalid/missing arrays -> UNVERIFIED INVALID_OBSERVATION
+      ---
+      duration_ms: 550.275655
+      type: 'test'
+      ...
+    # Subtest: T12 (browser E2E): empty 0-byte attachment survives real export/import/reload when expected
+    ok 7 - T12 (browser E2E): empty 0-byte attachment survives real export/import/reload when expected
+      ---
+      duration_ms: 857.968364
+      type: 'test'
+      ...
+    # Subtest: T13: source mutated during export -> FAIL in source-after
+    ok 8 - T13: source mutated during export -> FAIL in source-after
+      ---
+      duration_ms: 846.770095
+      type: 'test'
+      ...
+    # Subtest: T14: target loses data after reload -> target-after PASS, target-reload FAIL
+    ok 9 - T14: target loses data after reload -> target-after PASS, target-reload FAIL
+      ---
+      duration_ms: 840.625296
+      type: 'test'
+      ...
+    # Subtest: T18a: fixture attempts external HTTP fetch -> blocked, UNVERIFIED NETWORK_POLICY
+    ok 10 - T18a: fixture attempts external HTTP fetch -> blocked, UNVERIFIED NETWORK_POLICY
+      ---
+      duration_ms: 169.348956
+      type: 'test'
+      ...
+    # Subtest: T18b: server returns external redirect -> blocked, UNVERIFIED NETWORK_POLICY
+    ok 11 - T18b: server returns external redirect -> blocked, UNVERIFIED NETWORK_POLICY
+      ---
+      duration_ms: 155.892445
+      type: 'test'
+      ...
+    # Subtest: T19a: empty download -> UNVERIFIED EXPORT_FAILED
+    ok 12 - T19a: empty download -> UNVERIFIED EXPORT_FAILED
+      ---
+      duration_ms: 566.112471
+      type: 'test'
+      ...
+    # Subtest: T19b: import throws -> UNVERIFIED IMPORT_FAILED
+    ok 13 - T19b: import throws -> UNVERIFIED IMPORT_FAILED
+      ---
+      duration_ms: 710.208425
+      type: 'test'
+      ...
+    # Subtest: T20 (browser E2E): oversized 11 MiB download exceeds 10 MiB cap -> UNVERIFIED EXPORT_FAILED
+    ok 14 - T20 (browser E2E): oversized 11 MiB download exceeds 10 MiB cap -> UNVERIFIED EXPORT_FAILED
+      ---
+      duration_ms: 618.050943
+      type: 'test'
+      ...
+    # Subtest: T24: hostile suggested filename traversal (../../../etc/passwd) saved only to fixed backup.bin
+    ok 15 - T24: hostile suggested filename traversal (../../../etc/passwd) saved only to fixed backup.bin
+      ---
+      duration_ms: 826.699895
+      type: 'test'
+      ...
+    # Subtest: T25: backup artifact modified after import -> FAIL ARTIFACT_CHANGED
+    ok 16 - T25: backup artifact modified after import -> FAIL ARTIFACT_CHANGED
+      ---
+      duration_ms: 862.115797
+      type: 'test'
+      ...
+    # Subtest: T26a: WebSocket attempt blocked by routeWebSocket -> UNVERIFIED NETWORK_POLICY
+    ok 17 - T26a: WebSocket attempt blocked by routeWebSocket -> UNVERIFIED NETWORK_POLICY
+      ---
+      duration_ms: 167.631542
+      type: 'test'
+      ...
+    # Subtest: T26b: unexpected popup page closed and flagged -> UNVERIFIED NETWORK_POLICY
+    ok 18 - T26b: unexpected popup page closed and flagged -> UNVERIFIED NETWORK_POLICY
+      ---
+      duration_ms: 185.225023
+      type: 'test'
+      ...
+    # Subtest: T26c: service worker registration disabled (serviceWorkers: block) prevents /sw.js fetch
+    ok 19 - T26c: service worker registration disabled (serviceWorkers: block) prevents /sw.js fetch
+      ---
+      duration_ms: 847.003597
+      type: 'test'
+      ...
+    1..19
+ok 1 - Phase A browser integration matrix (real Chromium, zero browser mocks)
+  ---
+  duration_ms: 12226.214088
+  type: 'suite'
+  ...
+# Subtest: RT-001: Chromium sandbox explicitly enabled (no --no-sandbox)
+    # Subtest: source runner and baseline explicitly specify chromiumSandbox: true
+    ok 1 - source runner and baseline explicitly specify chromiumSandbox: true
+      ---
+      duration_ms: 27.535563
+      type: 'test'
+      ...
+    # Subtest: launched Chromium process with chromiumSandbox: true runs without --no-sandbox (Linux ps check)
+    ok 2 - launched Chromium process with chromiumSandbox: true runs without --no-sandbox (Linux ps check)
+      ---
+      duration_ms: 122.129662
+      type: 'test'
+      ...
+    1..2
+ok 2 - RT-001: Chromium sandbox explicitly enabled (no --no-sandbox)
+  ---
+  duration_ms: 150.751621
+  type: 'suite'
+  ...
+# Subtest: RT-002: Two-server loopback redirect & egress prevention (ZERO hits at prohibited sink)
+    # Subtest: prevents HTTP 301 cross-origin redirect with ZERO hits at prohibited sink
+    ok 1 - prevents HTTP 301 cross-origin redirect with ZERO hits at prohibited sink
+      ---
+      duration_ms: 203.921504
+      type: 'test'
+      ...
+    # Subtest: prevents HTTP 302 cross-origin redirect with ZERO hits at prohibited sink
+    ok 2 - prevents HTTP 302 cross-origin redirect with ZERO hits at prohibited sink
+      ---
+      duration_ms: 178.223994
+      type: 'test'
+      ...
+    # Subtest: prevents HTTP 303 cross-origin redirect with ZERO hits at prohibited sink
+    ok 3 - prevents HTTP 303 cross-origin redirect with ZERO hits at prohibited sink
+      ---
+      duration_ms: 166.200312
+      type: 'test'
+      ...
+    # Subtest: prevents HTTP 307 cross-origin redirect with ZERO hits at prohibited sink
+    ok 4 - prevents HTTP 307 cross-origin redirect with ZERO hits at prohibited sink
+      ---
+      duration_ms: 165.817827
+      type: 'test'
+      ...
+    # Subtest: prevents HTTP 308 cross-origin redirect with ZERO hits at prohibited sink
+    ok 5 - prevents HTTP 308 cross-origin redirect with ZERO hits at prohibited sink
+      ---
+      duration_ms: 167.474893
+      type: 'test'
+      ...
+    # Subtest: prevents multi-hop redirect chain (app/ -> app/hop2 -> sink) with ZERO hits at prohibited sink
+    ok 6 - prevents multi-hop redirect chain (app/ -> app/hop2 -> sink) with ZERO hits at prohibited sink
+      ---
+      duration_ms: 170.109036
+      type: 'test'
+      ...
+    # Subtest: prevents direct prohibited fetch and subresource redirects with ZERO hits at prohibited sink
+    ok 7 - prevents direct prohibited fetch and subresource redirects with ZERO hits at prohibited sink
+      ---
+      duration_ms: 173.73781
+      type: 'test'
+      ...
+    # Subtest: prevents unexpected popup navigating to prohibited sink with ZERO hits at prohibited sink
+    ok 8 - prevents unexpected popup navigating to prohibited sink with ZERO hits at prohibited sink
+      ---
+      duration_ms: 234.75984
+      type: 'test'
+      ...
+    # Subtest: preserves legitimate same-origin redirect (/ -> /app) and PASSes healthy recovery
+    ok 9 - preserves legitimate same-origin redirect (/ -> /app) and PASSes healthy recovery
+      ---
+      duration_ms: 921.753814
+      type: 'test'
+      ...
+    1..9
+ok 3 - RT-002: Two-server loopback redirect & egress prevention (ZERO hits at prohibited sink)
+  ---
+  duration_ms: 2383.217422
+  type: 'suite'
+  ...
+# Subtest: RT-009: Real sandboxed Chromium HTTP semantics & zero-hit cross-origin redirect blocking
+    # Subtest: preserves native navigation location.href and relative script URL resolution after 302 redirect
+    ok 1 - preserves native navigation location.href and relative script URL resolution after 302 redirect
+      ---
+      duration_ms: 267.519322
+      type: 'test'
+      ...
+    # Subtest: preserves native POST->303 bodyless GET, 307/308 body retention, cookies, HEAD, and 304 conditional responses
+    ok 2 - preserves native POST->303 bodyless GET, 307/308 body retention, cookies, HEAD, and 304 conditional responses
+      ---
+      duration_ms: 220.725059
+      type: 'test'
+      ...
+    # Subtest: blocks multi-hop cross-origin redirect and HTTPS CONNECT with ZERO hits at prohibited sink
+    ok 3 - blocks multi-hop cross-origin redirect and HTTPS CONNECT with ZERO hits at prohibited sink
+      ---
+      duration_ms: 182.428163
+      type: 'test'
+      ...
+    # Subtest: completes healthy same-origin no-redirect recovery with PASS through loopback guard proxy
+    ok 4 - completes healthy same-origin no-redirect recovery with PASS through loopback guard proxy
+      ---
+      duration_ms: 858.665462
+      type: 'test'
+      ...
+    1..4
+ok 4 - RT-009: Real sandboxed Chromium HTTP semantics & zero-hit cross-origin redirect blocking
+  ---
+  duration_ms: 1530.791282
+  type: 'suite'
+  ...
+1..4
+# tests 34
+# suites 4
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17608.141473

@@ -1,0 +1,14 @@
+old getter: UNVERIFIED 0
+proxy: rejected Cannot perform 'IsArray' on a proxy that has been revoked
+oversized: 1638796 false
+null-browser PASS accepted PASS
+over-limit PASS accepted PASS
+accessor-backed stages accepted PASS
+stage getter calls: 1
+truncated FAIL with all NOT_RUN stages accepted FAIL
+finite synchronous deadline overrun: seed= PASS subsequent inspect= 1 verdict= FAIL
+pending adapter operation at report: false cleanup= OK verdict= UNVERIFIED
+late adapter operation completed: true
+route handler /start {"original":"http://127.0.0.1:45019/start","finalResponse":"http://127.0.0.1:45019/nested/finish","status":200} SOURCE_NOT_PRISTINE
+route handler /conditional {"aborted":"blockedbyclient"} NETWORK_POLICY
+local HTTP hits [{"method":"POST","path":"/start","body":"synthetic-payload"},{"method":"GET","path":"/nested/finish","body":"synthetic-payload"},{"method":"GET","path":"/conditional","body":""}]

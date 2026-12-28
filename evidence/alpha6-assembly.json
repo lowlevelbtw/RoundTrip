@@ -1,0 +1,31 @@
+{
+  "baseSha256": "c119662a066340c8cde09e1de381a6e0ad023dcd632f5bb048aed31cfa23c287",
+  "fixtureOverlaySha256": "f8c36577f0a169b2a3c75f555f2bc3275aab66f0398e2480cfa65292b0e284dd",
+  "releaseOverlaySha256": "f4b4e411094fb300cfd127505b015cc61cd447c18fa21dd173f5764313617dbb",
+  "enginePretestOverlaySha256": "88fc027c59b9b4a61064a89102cb44c486e102c18822107e5f13f8837ef791c5",
+  "engineFinalPaths": {
+    "src/index.ts": "3bd7aae8ac6c0018e1ee04e397c66f71ec54b26f0d80605fcb10b25284e2d9e5",
+    "src/runner.ts": "168b2e6a2f4298a47579b45e46a423c8f2d24dd3c1240e198c1d05747c971bbc",
+    "src/contract-report.ts": "fd322404295a70839eff02dc1865bbcbe226059666a5fa480730ef85f36857e0",
+    "src/contract-runner.ts": "cbf33af002ed6dad0dcdc3e60f6f43a035f3f64d72d51ca225cc13c86e1bc7ca",
+    "src/contract-types.ts": "a2552d58cac6c31467f2cc5d623670d45979fbf7aec01fe4fd2c8d6a8f825d8a",
+    "src/contract-validate.ts": "44436fc325e02ed000770997adb4b5cf487b76ac6a1e5aa6a973c0c437a03a01",
+    "test/unit/recovery-contract.test.ts": "37ea2dcdfec38552eac68f2e33cb36e7a362a639a6884382b0c5865c784e6a70",
+    "docs/PHASE_B_CONTRACTS.md": "002b30d5831354a57fcabb75807377787dd975d28c663f11fbfc80f8d3a084bf",
+    "schemas/contract-report-v1.json": "73e599a4db2443abab43c911387f98bff8ef0a4a7beb12b6d3ea4f05c1734d36",
+    "schemas/recovery-report-v1.json": "8ca77a56ce9b0b104b0a96aea253cfc57297ce6c7088ab0de787c1e98a3e1856"
+  },
+  "planningSha256": "7852e124d82ce0b2b9f9c608c6151da9ed4960bab6f55c628020a6c56d467705",
+  "status": "private-development-candidate-local-controls-and-package-verified-browser-release-gates-held",
+  "notes": "Final engine has small validation adjustment after intermediate overlay. Source archives not overwritten; original planning 16 entries preserved.",
+  "optionalRecallForgeOverlaySha256": "1176c5228232dcf5b68e0a4fe0de93b5b3daa7ac32265223af0dec678039ebe4",
+  "independentReviewRemediations": [
+    "Pre-attempt ARTIFACT_CHANGED halts report progression",
+    "Post-compare deadline retains confirmed FAIL and halts",
+    "In-budget explicit outcome precedes instrumentation; later error preserves FAIL and halts"
+  ],
+  "testOnlyStrengthening": "RT012 isolated setup hook and exact seed deadline; independent final 3 \u00d7 2 targeted fresh runs green; prior scheduling red documented",
+  "additionalG4": "exact lock-only advisory audit exit0 reported by independent reviewer, dependency inventory, CI audit job",
+  "schemaAlignment": "Contract environment maxLength128 matches existing runtime validator",
+  "verificationSummary": "evidence/alpha6-verification.md"
+}

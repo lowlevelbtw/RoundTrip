@@ -1,0 +1,59 @@
+{
+  "name": "roundtrip-sdk",
+  "version": "0.1.0-alpha.6",
+  "private": true,
+  "description": "Local-first recovery contract testing SDK for verifying real export/import workflows against independent synthetic expectations.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "build/examples/fixture-app/*.js",
+    "examples/fixture-app/app.html",
+    "fixtures/expected",
+    "scripts/packed-example.mjs",
+    "scripts/watchdog.mjs",
+    "schemas",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "docs/LIMITATIONS.md",
+    "docs/DISTRIBUTION.md",
+    "examples/fixture-app/phaseb-import.mjs",
+    "fixtures/phaseb",
+    "docs/PHASE_B_CONTRACTS.md",
+    "docs/DEPENDENCIES.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.json",
+    "test:unit": "node --test build/test/unit/*.test.js",
+    "test:integration": "node --test build/test/integration/*.test.js",
+    "test:repeat": "node build/test/integration/repeat.js",
+    "example": "node build/examples/run.js",
+    "baseline": "node build/examples/plain-playwright-baseline.js",
+    "test:watchdog": "node --test scripts/watchdog.test.mjs",
+    "test:consumer-install": "node scripts/consumer-smoke.mjs --install-only",
+    "test:consumer": "node scripts/consumer-smoke.mjs",
+    "example:supervised": "node scripts/watchdog.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.66.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.0",
+    "typescript": "5.9.3"
+  }
+}

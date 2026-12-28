@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "fixtureVersion": "phase-b-fixture-v1",
+  "fixtures": [
+    {
+      "file": "malformed-semantic.json",
+      "sha256": "80666b19fc7143546f7d46e77cd54162de7c58e15bd1b2eac168fa1321202801",
+      "expected": "reject; valid prefix with intentionally dangling relation"
+    },
+    {
+      "file": "malformed-syntax.json",
+      "sha256": "b2a8d84f08d9b9320a04c42cb3b2e1224a9318c7281a4a8b79cd2822c0f7aac6",
+      "expected": "reject; incomplete JSON"
+    }
+  ]
+}

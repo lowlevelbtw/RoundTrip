@@ -1,0 +1,4 @@
+
+> roundtrip-sdk@0.1.0-alpha.4 typecheck
+> tsc -p tsconfig.json --noEmit
+

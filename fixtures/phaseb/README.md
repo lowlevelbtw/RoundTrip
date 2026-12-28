@@ -1,0 +1,7 @@
+# Phase B synthetic contract fixtures
+
+The malformed fixtures are deliberate synthetic invalid inputs, not production data. The semantic fixture contains a valid new notebook followed by a dangling relationship so that a deliberate partial-write importer has a deterministic, observable mutation before rejection. The syntax fixture contains incomplete JSON. Digests are fixed in `manifest.json`. The rejection contract uses the independent, original `fixtures/expected/expected.json` and real UI seeding as the pre-existing destination state.
+
+The historical fixture is a **checked-in, hand-authored synthetic compatibility specimen** for the pinned r04 (0.1.0-alpha.4) fixture application's exact backup-format contract, `roundtrip-fixture-backup-v1`. Its manifest pins the old fixture source SHA-256, format, version, backup and independent expected-state file hashes. It contains distinct historical identifiers, exact Unicode scalar content, false/zero/null, a binary attachment and a relationship. Its oracle is authored independently: tests may compare observed IndexedDB state with `expected.json`, never derive expected state from the backup or exporter. The binary literal is hex `00 ff 52 54 0a`; its hash is independently computed from those bytes. This does not claim a genuine old-browser-export execution. Actual import via a real file control and reload is required in T30; until executed on the pinned browser, it is not verified.
+
+No external service, personal data, external app data or production backup is used.

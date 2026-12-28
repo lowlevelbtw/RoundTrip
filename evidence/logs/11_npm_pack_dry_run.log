@@ -1,0 +1,60 @@
+npm notice
+npm notice 📦  roundtrip-sdk@0.1.0-alpha.4
+npm notice Tarball Contents
+npm notice 3.8kB CHANGELOG.md
+npm notice 10.5kB LICENSE
+npm notice 1.9kB README.md
+npm notice 1.9kB SECURITY.md
+npm notice 1.1kB dist/artifacts.d.ts
+npm notice 607B dist/artifacts.d.ts.map
+npm notice 4.6kB dist/artifacts.js
+npm notice 4.0kB dist/artifacts.js.map
+npm notice 652B dist/compare.d.ts
+npm notice 410B dist/compare.d.ts.map
+npm notice 7.5kB dist/compare.js
+npm notice 8.3kB dist/compare.js.map
+npm notice 860B dist/index.d.ts
+npm notice 798B dist/index.d.ts.map
+npm notice 481B dist/index.js
+npm notice 466B dist/index.js.map
+npm notice 987B dist/limits.d.ts
+npm notice 313B dist/limits.d.ts.map
+npm notice 1.1kB dist/limits.js
+npm notice 871B dist/limits.js.map
+npm notice 756B dist/proxy.d.ts
+npm notice 344B dist/proxy.d.ts.map
+npm notice 6.3kB dist/proxy.js
+npm notice 5.6kB dist/proxy.js.map
+npm notice 1.3kB dist/report.d.ts
+npm notice 1.0kB dist/report.d.ts.map
+npm notice 21.1kB dist/report.js
+npm notice 19.3kB dist/report.js.map
+npm notice 1.3kB dist/runner.d.ts
+npm notice 1.0kB dist/runner.d.ts.map
+npm notice 30.8kB dist/runner.js
+npm notice 26.9kB dist/runner.js.map
+npm notice 3.0kB dist/types.d.ts
+npm notice 3.0kB dist/types.d.ts.map
+npm notice 305B dist/types.js
+npm notice 298B dist/types.js.map
+npm notice 1.1kB dist/validate.d.ts
+npm notice 997B dist/validate.d.ts.map
+npm notice 28.8kB dist/validate.js
+npm notice 30.6kB dist/validate.js.map
+npm notice 7.4kB examples/fixture-app/adapter.ts
+npm notice 14.0kB examples/fixture-app/app.html
+npm notice 3.1kB examples/fixture-app/server.ts
+npm notice 6.0kB examples/plain-playwright-baseline.ts
+npm notice 1.8kB examples/run.ts
+npm notice 1.2kB package.json
+npm notice Tarball Details
+npm notice name: roundtrip-sdk
+npm notice version: 0.1.0-alpha.4
+npm notice filename: roundtrip-sdk-0.1.0-alpha.4.tgz
+npm notice package size: 56.2 kB
+npm notice unpacked size: 268.5 kB
+npm notice shasum: 40187a23078810a43d8205923cba5e7583389606
+npm notice integrity: sha512-aNfvAEHGFmaAJ[...]O4Cn8F+Gnhtqg==
+npm notice total files: 46
+npm notice
+roundtrip-sdk-0.1.0-alpha.4.tgz
