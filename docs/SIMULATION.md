@@ -20,3 +20,33 @@ the summary reports actual completed trial count.
 
 All inputs are generated synthetic local snapshots, never production data.
 No browser, network, adapter execution or physical-user feedback is involved.
+
+## Executed full-run evidence (December 29, 2026)
+
+Compiled Node 22.24.0 on hosted Ubuntu 22.04 executed [diagnostic job
+162277706730](https://github.com/lowlevelbtw/RoundTrip/actions/runs/52457361307/job/162277706730)
+against the exact existing runtime and this test script. The fixed seed, all
+1,000,000 completed trials, and zero failed properties are verified in its
+actual output:
+
+| Suite | Trials | Seconds |
+| --- | ---: | ---: |
+| comparison | 500,000 | 27.914 |
+| validation | 250,000 | 13.587 |
+| Phase A reports | 125,000 | 4.895 |
+| Phase B reports | 125,000 | 5.606 |
+
+Total measured suite time: 52.002 seconds. This is not a performance guarantee.
+The execution-sequence SHA-256 is
+`e073b61906b1012880b9adcf43bec4e24dac384f9f6265ed9e3939c2d8282ac9`.
+The exact JSONL output has SHA-256
+`a5fa1304ec657fc2182842aa371cfabb0bd947486451601e42f94808bcd867cb`.
+The [raw JSONL, provenance and executed diagnostic workflow](../evidence/synthetic-million-2026-12-29/)
+are preserved independently of artifact expiry.
+
+The first candidate placed the smoke concurrently with the existing unit-file
+workers; its simulation test passed, but two existing intentionally short
+deadline-related tests failed on hosted Linux
+([first run](https://github.com/lowlevelbtw/RoundTrip/actions/runs/52457198724)).
+The CI smoke was moved into a sequential step without weakening, skipping or
+editing those original tests. Standard hosted CI remains separately required.
