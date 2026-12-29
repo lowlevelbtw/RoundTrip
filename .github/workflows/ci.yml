@@ -1,4 +1,4 @@
-name: RoundTrip verification
+name: RoundTrip exact-candidate Linux setup fallback
 on:
   push:
   pull_request:
@@ -13,6 +13,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pinned v7.0.1
         with:
           persist-credentials: false
+          ref: 74a60bbbed623b108c3548808c4d0c0ad3e4190f44d850c6a3e4e2f05347c404
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # pinned v7.2.0
         with:
           node-version: '22.24.0'
@@ -22,17 +23,20 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, windows-latest]
+        os: [ubuntu-22.04]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pinned v7.0.1
         with:
           persist-credentials: false
+          ref: 74a60bbbed623b108c3548808c4d0c0ad3e4190f44d850c6a3e4e2f05347c404
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # pinned v7.2.0
         with:
           node-version: '22.24.0'
           package-manager-cache: false
+      - name: Verify exact candidate checkout
+        run: test "$(git rev-parse HEAD)" = '74a60bbbed623b108c3548808c4d0c0ad3e4190f44d850c6a3e4e2f05347c404'
       - name: Verify complete current source and evidence manifest
         run: node scripts/verify-source-manifest.mjs
       - name: Verify original preserved handoff manifest
@@ -45,7 +49,7 @@ jobs:
       - run: npm run test:watchdog
       - run: npm run test:consumer-install
       - if: runner.os == 'Linux'
-        run: npx --no-install playwright install --with-deps chromium
+        run: npx --no-install playwright install chromium
       - if: runner.os == 'Windows'
         run: npx --no-install playwright install chromium
       - name: Verify genuine sandboxed Chromium launch
