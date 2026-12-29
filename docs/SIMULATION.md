@@ -11,7 +11,8 @@ validation trials; 125,000 Phase A and 125,000 Phase B report construction,
 validity and inconsistent-mutation trials. Each trial may perform multiple
 assertions. The case count never claims one million browser recoveries, user
 tests, distinct corpus inputs or full fault coverage. CI runs a 4,000-case
-fixed-seed smoke via `test/unit/simulation.test.ts`. The full run prints
+fixed-seed smoke via `test/simulation-smoke.ts` after the normal unit suite,
+not concurrently with its deliberately short fake-clock/cleanup deadlines. The full run prints
 elapsed times, per-suite PRNG states, and a SHA-256 of the seed-derived execution
 sequence; it throws on the first failed property and reports the suite and
 case index. To shorten a local run, set SIM_LIMIT to a positive integer;

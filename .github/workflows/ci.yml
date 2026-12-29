@@ -49,6 +49,8 @@ jobs:
       - name: Verify genuine sandboxed Chromium launch
         run: node scripts/browser-preflight.mjs
       - run: npm run test:unit
+      - name: Run deterministic simulation smoke outside timing-sensitive unit workers
+        run: node --test build/test/simulation-smoke.js
       - run: npm run test:integration
       - run: npm run test:repeat
       - name: Compare original plain Playwright baseline against SDK

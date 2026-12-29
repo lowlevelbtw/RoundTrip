@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 test('fixed-seed synthetic simulation smoke (4,000 generated cases)', { timeout: 60_000 }, () => {
-  const script = fileURLToPath(new URL('../../../scripts/simulation.mjs', import.meta.url));
+  const script = fileURLToPath(new URL('../../scripts/simulation.mjs', import.meta.url));
   const result = spawnSync(process.execPath, [script], {
     env: { ...process.env, SIM_LIMIT: '1000' },
     encoding: 'utf8',
