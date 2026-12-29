@@ -1,0 +1,32 @@
+name: Million synthetic trials diagnostic
+on:
+  push:
+    branches: ['verification/synthetic-million-hosted-2026-12-29']
+permissions:
+  contents: read
+jobs:
+  simulation:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22.24.0'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund --cache .npm-cache
+      - run: npm run build
+      - name: Execute one million deterministic synthetic trials
+        run: |
+          set -euo pipefail
+          node scripts/simulation.mjs | tee simulation.jsonl
+          node --input-type=module -e 'import fs from "node:fs"; const lines=fs.readFileSync("simulation.jsonl","utf8").trim().split(/\r?\n/).map(JSON.parse); const summary=lines.at(-1); if(lines.length!==5 || summary.totalCases!==1000000 || summary.failures!==0 || lines.slice(0,4).map(x=>x.completed).join(",")!=="500000,250000,125000,125000") process.exit(1)'
+          sha256sum scripts/simulation.mjs simulation.jsonl
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: million-synthetic-trials
+          path: simulation.jsonl
+          if-no-files-found: error
+          retention-days: 30
