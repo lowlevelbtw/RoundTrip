@@ -50,3 +50,30 @@ deadline-related tests failed on hosted Linux
 ([first run](https://github.com/lowlevelbtw/RoundTrip/actions/runs/52457198724)).
 The CI smoke was moved into a sequential step without weakening, skipping or
 editing those original tests. Standard hosted CI remains separately required.
+
+## Three additional varied-seed million-case runs (2026-12-29)
+
+The [hosted varied-seed matrix](https://github.com/lowlevelbtw/RoundTrip/actions/runs/52462255717)
+executed three million new-seed cases (1,000,000 per seed), no mismatches. Its
+temporary branch differed from exact acceptance candidate
+`7e7db2c12f6f365b72278610e661ac2f3aebed7887ad2d61c07213e0ce80b05d` only in the diagnostic
+workflow; the original SDK and harness were preserved. Distinct generated
+streams are evidenced by different sequences (not a claim that every
+input case is globally unique):
+
+| Seed | Cases | Failures | Sequence SHA-256 |
+|---|---:|---:|---|
+| `0xc6d7f189` | 1,000,000 | 0 | `35147752fcc9f251b9796c9e370645ea79f1762a27ec869d928ff22ace4e611c` |
+| `0x91efbe47` | 1,000,000 | 0 | `cad5bf297e79542235186bc625f81e59976dd772426f373ece114550d80e1052` |
+| `0x20361229` | 1,000,000 | 0 | `909ca1047ab4189c3e3ab0be5a949e1bb5a3c5389581120d41fc3e84b7dd57e4` |
+
+See [exact raw JSONL and provenance](../evidence/varied-three-million-2026-12-29/provenance.json), including native
+script and output hashes for every run and the recorded workflow. The
+original default-seed result remains separately preserved; it is not
+double counted as a new seed. In an isolated disposable checkout at the
+candidate revision, follow the exact commands and single seed-literal
+substitution in the archived diagnostic workflow, restoring the original
+script before a new seed. Use only the known synthetic inputs. These runs
+exercise pure comparison, validation and report logic; they do not
+establish browser E2E behavior, human acceptance, production recovery or
+exhaustive correctness.

@@ -15,7 +15,9 @@ npm or stable release.
   for any new commit; this log is immutable prior-source evidence.
 - [T33](evidence/T33-alpha9-2026-12-28/provenance.json) verifies one independent
   application's declared synthetic recovery contract, not adoption or human
-  feedback. [Synthetic simulations](docs/SIMULATION.md) are supplemental.
+  feedback. [Synthetic simulations](docs/SIMULATION.md) are supplemental. The additional three varied-seed million-case runs,
+  [hosted and preserved](evidence/varied-three-million-2026-12-29/provenance.json),
+  returned zero failures (3,000,000 new-seed cases; no repeated counts).
 - The active [HANDOFF](HANDOFF.md) and [source inventory](docs/SOURCE_INTEGRITY.md)
   supersede earlier status summaries. The previous project-state document is
   [retained unmodified](evidence/historical/alpha9-PROJECT_STATE-before-consolidation.md).

@@ -1,0 +1,5 @@
+{"name":"comparison","completed":500000,"seconds":28.912,"initialState":2448408135,"finalState":3019177309}
+{"name":"validation","completed":250000,"seconds":14.547,"initialState":3019177309,"finalState":2341318820}
+{"name":"phase-a report","completed":125000,"seconds":5.252,"initialState":2341318820,"finalState":3934827969}
+{"name":"phase-b report","completed":125000,"seconds":6.093,"initialState":3934827969,"finalState":2004453260}
+{"seed":"0x91efbe47","totalCases":1000000,"failures":0,"sequenceSha256":"cad5bf297e79542235186bc625f81e59976dd772426f373ece114550d80e1052","node":"v22.24.0","platform":"linux","arch":"x64"}

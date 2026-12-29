@@ -6,6 +6,7 @@
 - Verify a complete versioned tracked source/evidence checksum manifest on both supported CI hosts.
 - Record pinned competitor source and license observations; keep human, name and registry release gates explicitly open.
 - Add a real Chromium canceled/incomplete-download fixture control for T19; no SDK runtime changes. Exact checkout CI is required.
+- Preserve three additional varied-seed million-case synthetic executions from a verified workflow-only diagnostic, zero failures.
 
 ## 0.1.0-alpha.9 — comparison deadline consistency
 

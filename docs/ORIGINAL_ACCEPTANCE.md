@@ -87,7 +87,7 @@ test assertions. The test files are current source paths.
 | T16 | Duplicate malformed expected values, invalid JSON/types/accessors/keys and references rejected; `test/unit/validate.test.ts`. |
 | T17 | Invalid origin and synthetic config UNVERIFIED before launch; validate suite. |
 | T18 | Local fixture's prohibited HTTP/redirect paths blocked; real browser integration and guard tests. Not an OS-level network isolation claim. |
-| T19 | Real empty download UNVERIFIED EXPORT_FAILED; actual import exception control UNVERIFIED IMPORT_FAILED; recovery suite. A supplementary genuine failed-download case is included in the consolidated source and must pass its own checkout's CI. |
+| T19 | Real empty download UNVERIFIED EXPORT_FAILED; actual import exception control UNVERIFIED IMPORT_FAILED; recovery suite. Supplementary genuine canceled/incomplete browser download passed on the candidate's [actual Windows job](https://github.com/lowlevelbtw/RoundTrip/actions/runs/52461716966/job/162291961573), proving EXPORT_FAILED/UNVERIFIED and no target setup/import in this control. Exact final checkout CI is required. |
 | T20 | Native record/attachment/string/depth/manifest caps and real oversized download UNVERIFIED; validate/artifacts + recovery suites. |
 | T21 | Native bounded deadline controls stop later stages and report cleanup uncertainty; `test/unit/lifecycle.test.ts` and deadline/remediation suites. |
 | T22 | Established FAIL preserved after cleanup failure; lifecycle suite. |
@@ -146,4 +146,4 @@ speed superiority.
 - G6: owner authorized public GitHub source publication under MIT; no registry
   publication or stable release approval inferred. Package is private.
 
-No external outreach or upstream changes were made by this review.
+Additional generated-case coverage is preserved in [the varied-seed evidence](../evidence/varied-three-million-2026-12-29/provenance.json): three million new-seed cases, zero failures, three successful hosted jobs, not human or browser tests. No external outreach or upstream changes were made by this review.

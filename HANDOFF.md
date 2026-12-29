@@ -58,7 +58,10 @@ and [distribution guide](docs/DISTRIBUTION.md) for installed-package examples.
   records three real Chromium replays of one declared synthetic source-library
   workflow. No human feedback or real-user data is implied.
 - The [million synthetic trial evidence](evidence/synthetic-million-2026-12-29/provenance.json)
-  is distinct from browser recovery evidence.
+  is distinct from browser recovery evidence. Three additional distinct-seed
+  runs (3,000,000 generated cases, zero failures) are preserved in the
+  [varied-seed evidence](evidence/varied-three-million-2026-12-29/provenance.json)
+  from the verified three-job diagnostic matrix.
 - The [source integrity guide](docs/SOURCE_INTEGRITY.md) and
   [current-source manifest v1](evidence/current-source-manifest-v1.sha256)
   cover every tracked regular file except the manifest itself. The earlier

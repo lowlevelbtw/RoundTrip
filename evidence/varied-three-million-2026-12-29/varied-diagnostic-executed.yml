@@ -1,0 +1,50 @@
+name: RoundTrip varied-seed synthetic diagnostic
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  varied:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: ['0x20361229', '0x91efbe47', '0xc6d7f189']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22.24.0'
+          package-manager-cache: false
+      - name: Confirm exact candidate parent and workflow-only change
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '7e7db2c12f6f365b72278610e661ac2f3aebed7887ad2d61c07213e0ce80b05d'
+          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/ci.yml'
+          git diff --exit-code HEAD^ HEAD -- src scripts/simulation.mjs
+      - run: npm ci --ignore-scripts --no-audit --no-fund --cache .npm-cache
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Execute verified one-million case harness with distinct seed
+        env:
+          SIM_SEED: ${{ matrix.seed }}
+        run: |
+          set -euo pipefail
+          sha256sum scripts/simulation.mjs
+          node --input-type=module -e 'import fs from "node:fs";const path="scripts/simulation.mjs",s=fs.readFileSync(path,"utf8"),literal="const seed = 0xf479a213;",seed=process.env.SIM_SEED;if(!/^0x[0-9a-f]{8}$/.test(seed)||Number(seed)===0||s.split(literal).length!==2)process.exit(1);fs.writeFileSync(path,s.replace(literal,"const seed = "+seed+";"));'
+          node scripts/simulation.mjs | tee "simulation-${SIM_SEED}.jsonl"
+          node --input-type=module -e 'import fs from "node:fs";const seed=process.env.SIM_SEED,s=fs.readFileSync("simulation-"+seed+".jsonl","utf8").trim().split(/\r?\n/).map(JSON.parse),v=s.at(-1);if(s.length!==5||v.seed!==seed||v.totalCases!==1000000||v.failures!==0||s.slice(0,4).map(x=>x.completed).join(",")!=="500000,250000,125000,125000")process.exit(1);'
+          sha256sum scripts/simulation.mjs "simulation-${SIM_SEED}.jsonl" | tee "SHA256-${SIM_SEED}.txt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: varied-synthetic-${{ matrix.seed }}
+          path: |
+            simulation-${{ matrix.seed }}.jsonl
+            SHA256-${{ matrix.seed }}.txt
+          if-no-files-found: error
+          retention-days: 30
