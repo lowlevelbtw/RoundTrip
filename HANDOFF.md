@@ -1,17 +1,83 @@
-# RoundTrip — alpha.6 private development handoff
+# RoundTrip — current alpha.9 development handoff
 
-The Phase B development candidate implements the explicit malformed-rejection, historical-import and duplicate-import contracts; synthetic UI fixture variants; separate redacted contract report schema; pinned Ubuntu/Windows CI and advisory audit; clean tarball consumer checks; fixed-example Linux watchdog; and an optional independent-app adapter. It retains the exact Phase A API/report, inherited limits and guarded browser lifecycle. Earlier Phase A source archives and the original planning handoff remain historical evidence. No repository or npm publication has been performed.
+**Status:** public, MIT-licensed source development preview; not a registry release. The working name is not legally cleared.
 
-## Verified local gates
+## What the SDK does
 
-- Clean locked dependency install, strict typecheck and build on Linux Node 24.24.0 / npm 11.21.3 and independently on Node 22.24.0 / npm 10.9.9 for the reviewed integrated source. Both full native runs returned **140/148 unit** and **1/43 integration**, zero skips: eight existing real-browser-dependent unit failures and 42 integration failures occurred when the pinned browser was unavailable. The repeat script failed because its healthy case was UNVERIFIED; actual healthy example correctly exited 2, browser null, later stages NOT_RUN, cleanup OK.
-- Exact final runtime candidate independently rebuilt on Node 22.24.0: **27/27** controlled Phase B/r05 regressions and **6/6** targeted controls (three repetitions of each RT-012 synchronous seed and default setup deadline). The intended 100ms synchronous seed actually ran against the exact 50ms seed budget; the internal test-only setup allowance is not exposed by the public APIs. Public/default stage behavior is unchanged. Earlier scheduling-red controls are retained in independent evidence, not hidden.
-- Actual local npm tarball produced from the exact final runtime candidate: **81 files, 85,050 bytes**, SHA-256 `957cad1671c4b2f6c251f6d33c10d06440bfc745b17d55a11a257ef230cc8e5e`. All packed payloads verified; clean offline consumer installed, typechecked the public declarations and executed both fail-closed SDK smokes. Browser NOT_RUN for install-only mode; the earlier genuine installed-browser command was UNVERIFIED due unavailable Chromium. No browser PASS asserted.
-- Linux T35 controlled watchdog: **3/3** actual process controls; Windows supervision and actual browser process cleanup not established. Exact locked dependency audit returned exit 0 and zero reported advisories across all severities, a point-in-time known-advisory result, not proof of security.
-- Optional T33 independent-app adapter includes pinned upstream provenance, separate synthetic expected state, and **6/6** pure projection controls. Actual external app browser workflow and genuine feedback remain unverified.
+A trusted adapter seeds an isolated local application's original synthetic state,
+uses its actual export/download and import/file-input UI, and independently
+inspects the restored state and source, including a target reload. RoundTrip
+compares exact record identities and field values, attachment size/owner/SHA-256,
+and declared relationships. JSON reports distinguish PASS (0), confirmed FAIL
+(1) and UNVERIFIED (2). Phase B adds separate malformed-rejection, historical
+and duplicate-import recovery contracts. This is a verification tool, not
+backup software or a production recovery guarantee.
 
-## Held gates
+## Reproduce
 
-The required Playwright 1.66.0 / sandboxed Chromium 160.0.8195.19 (revision 1259) binary could not be installed from the official CDN (HTTP 403; no alternate download or disabled sandbox). Genuine Phase A recovery/negative controls, T27 reproducibility, genuine Phase B T28–31 and T33 browser, full T32 installed-browser recovery, hosted Windows/Ubuntu logs, Windows process supervision, independent developer feedback, working-name/trademark/licensing clearance and separate owner publication authorization remain outstanding. The historical compatibility fixture is a pinned literal synthetic specimen using the old fixture format, not a verified prior-browser export.
+Use the exact Node 22.24.0 runtime for the verified CI commands, an authorized
+disposable local machine, and pinned dependencies. Run the workflow below
+against repository-root files (a Git checkout, not just the npm tarball):
 
-The runtime, package inputs and test bytes of this evidence-bearing source revision match the independently rebuilt final candidate; only nonpacked handoff/evidence documentation and its complete source manifest were updated. See `evidence/alpha6-verification.md` for exact commands, source/artifact hashes, test scope and known blockers. This handoff is a verified local development checkpoint, not an approved public release.
+```sh
+node scripts/verify-source-manifest.mjs
+npm ci --ignore-scripts --no-audit --no-fund --cache .npm-cache
+npm audit --package-lock-only --audit-level=high
+npm run typecheck
+npm run build
+npm run test:watchdog
+npm run test:consumer-install
+npx --no-install playwright install chromium
+node scripts/browser-preflight.mjs
+npm run test:unit
+node --test build/test/simulation-smoke.js
+npm run test:integration
+npm run test:repeat
+npm run test:consumer
+```
+
+On Ubuntu 22.04 CI the browser install uses `--with-deps`; platform packages
+and cache preparation are explicit setup operations. Do not disable the
+Chromium sandbox or count an unavailable browser as PASS. See the [README](README.md)
+and [distribution guide](docs/DISTRIBUTION.md) for installed-package examples.
+
+## Verified source and evidence
+
+- The owner-authorized original v0.1 handoff is preserved verbatim under
+  [docs/historical/roundtrip-handoff-v0.1](docs/historical/roundtrip-handoff-v0.1).
+  All 16 entries in the actual 24,819-byte upload matched their preserved
+  copies byte-for-byte, including the manifest. Archive SHA-256:
+  `7852e124d82ce0b2b9f9c608c6151da9ed4960bab6f55c628020a6c56d467705`.
+- The [current acceptance map](docs/ORIGINAL_ACCEPTANCE.md) covers R01–R19,
+  T01–T35 and G0–G6. The latest complete recorded exact-source CI before
+  this consolidation was [run 52457739733](https://github.com/lowlevelbtw/RoundTrip/actions/runs/52457739733),
+  with all three jobs successful (Ubuntu 22.04, Windows, dependency audit),
+  native and real Chromium recovery tests, repeat checks, actual comparison
+  against plain Playwright and installed-package browser tests.
+- The [pinned T33 external app evidence](evidence/T33-alpha9-2026-12-28/provenance.json)
+  records three real Chromium replays of one declared synthetic source-library
+  workflow. No human feedback or real-user data is implied.
+- The [million synthetic trial evidence](evidence/synthetic-million-2026-12-29/provenance.json)
+  is distinct from browser recovery evidence.
+- The [source integrity guide](docs/SOURCE_INTEGRITY.md) and
+  [current-source manifest v1](evidence/current-source-manifest-v1.sha256)
+  cover every tracked regular file except the manifest itself. The earlier
+  `evidence/manifest.sha256`, `evidence/test-map.md` and historical handoffs
+  describe prior source/archive checkpoints, not the current source inventory.
+  The previous private alpha.6 handoff is [preserved verbatim](evidence/historical/alpha6-HANDOFF.md).
+
+## Held release gates
+
+Current tests establish the documented synthetic Chromium scope on supported
+runners, not complete state-space coverage. Actual native human developer
+feedback (G5) is outstanding; working-name/trademark and registry publication
+clearance (G4/G6) remain separate. Historical fixtures are documented literal
+old-format specimens, not verified historic browser exports. Windows
+process-group termination is unsupported; T35 is controlled Linux-only
+evidence. No full browser restart, service-worker, production/cloud, arbitrary
+adapter, cross-engine or unrestricted operating-system isolation claim.
+Read [limitations](docs/LIMITATIONS.md) and [security](SECURITY.md) before use.
+
+See [CHANGELOG.md](CHANGELOG.md) for the actual alpha.7–9 changes; this
+consolidation adds evidence/manifest verification, contributor guidance and a
+supplementary real failed-download regression fixture, not a new runtime version or expanded product requirements.

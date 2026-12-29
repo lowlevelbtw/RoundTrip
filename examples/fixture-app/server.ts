@@ -13,6 +13,7 @@ export type FixtureMode =
   | 'prepopulate-target'
   | 'hostile-filename'
   | 'empty-download'
+  | 'failed-download'
   | 'oversized-download'
   | 'external-fetch'
   | 'external-redirect'
@@ -79,6 +80,21 @@ export async function startFixtureServer(mode: FixtureMode): Promise<StartedFixt
         'x-content-type-options': 'nosniff',
       });
       res.end(phaseBParser);
+      return;
+    }
+
+    // Test-only incomplete synthetic response: the adapter deliberately cancels
+    // the genuine download. A bounded server fallback prevents a hung fixture.
+    if (mode === 'failed-download' && reqUrl === '/incomplete-backup.bin') {
+      res.writeHead(200, {
+        'content-type': 'application/octet-stream',
+        'content-disposition': 'attachment; filename="synthetic-incomplete.bin"',
+        'content-length': 1024 * 1024,
+        'cache-control': 'no-store',
+      });
+      res.write(Buffer.alloc(64 * 1024));
+      const timer = setTimeout(() => res.destroy(), 5_000);
+      res.once('close', () => clearTimeout(timer));
       return;
     }
 

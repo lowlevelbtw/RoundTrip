@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — original acceptance and source integrity
+
+- Consolidate original R01–R19/T01–T35 evidence and current contributor onboarding without changing the 16 original handoff files or earlier evidence.
+- Verify a complete versioned tracked source/evidence checksum manifest on both supported CI hosts.
+- Record pinned competitor source and license observations; keep human, name and registry release gates explicitly open.
+- Add a real Chromium canceled/incomplete-download fixture control for T19; no SDK runtime changes. Exact checkout CI is required.
+
 ## 0.1.0-alpha.9 — comparison deadline consistency
 
 - Record TIMEOUT and halt subsequent operations when a completed snapshot comparison crosses its stage deadline, even when it has established a semantic mismatch. Preserve the mismatch and FAIL verdict.

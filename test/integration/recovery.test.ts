@@ -349,6 +349,45 @@ describe('Phase A browser integration matrix (real Chromium, zero browser mocks)
     }
   });
 
+  it('T19a supplementary: genuine canceled download -> UNVERIFIED before target setup', async () => {
+    const expected = await loadExpected();
+    const server = await startFixtureServer('failed-download');
+    try {
+      const base = createFixtureAdapter({ attachmentFilePath: ATTACHMENT_BIN_PATH });
+      let observedFailedDownload = false;
+      let importAttempted = false;
+      const report = await runRecovery({
+        id: 't19-failed-download',
+        origin: server.origin,
+        syntheticOnly: true,
+        expected,
+        adapter: {
+          ...base,
+          async exportBackup(page) {
+            const download = await base.exportBackup(page);
+            await download.cancel();
+            observedFailedDownload = (await download.failure()) !== null;
+            return download;
+          },
+          async importBackup() {
+            importAttempted = true;
+            throw new Error('Unexpected import after failed download');
+          },
+        },
+      });
+      assertValidReportSchema(report);
+      assert.equal(observedFailedDownload, true, 'Must observe a genuine failed browser download');
+      assert.equal(report.verdict, 'UNVERIFIED');
+      assert.equal(report.stages.find((s) => s.name === 'export')?.status, 'UNVERIFIED');
+      assert.ok(report.findings.some((f) => f.stage === 'export' && f.code === 'EXPORT_FAILED'));
+      assert.equal(report.stages.find((s) => s.name === 'target-pristine')?.status, 'NOT_RUN');
+      assert.equal(report.stages.find((s) => s.name === 'import')?.status, 'NOT_RUN');
+      assert.equal(importAttempted, false);
+    } finally {
+      await server.close();
+    }
+  });
+
   it('T19b: import throws -> UNVERIFIED IMPORT_FAILED', async () => {
     const expected = await loadExpected();
     const server = await startFixtureServer('healthy');

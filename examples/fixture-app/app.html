@@ -193,6 +193,15 @@
       });
 
       document.getElementById('export-btn').addEventListener('click', async () => {
+        if (MODE === 'failed-download') {
+          const a = document.createElement('a');
+          a.href = '/incomplete-backup.bin';
+          a.download = 'synthetic-incomplete.bin';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          return;
+        }
         if (MODE === 'empty-download') {
           const blob = new Blob([], { type: 'application/octet-stream' });
           const url = URL.createObjectURL(blob);

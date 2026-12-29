@@ -33,6 +33,8 @@ jobs:
         with:
           node-version: '22.24.0'
           package-manager-cache: false
+      - name: Verify complete current source and evidence manifest
+        run: node scripts/verify-source-manifest.mjs
       - name: Verify original preserved handoff manifest
         if: runner.os == 'Linux'
         working-directory: docs/historical/roundtrip-handoff-v0.1

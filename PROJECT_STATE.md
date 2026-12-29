@@ -1,15 +1,27 @@
-# Public source development preview
+# Current project state — 0.1.0-alpha.9
 
-RoundTrip 0.1.0-alpha.9. The owner approved the public source preview under MIT on 2026-12-28. The original supplied Apache-2.0 license text remains preserved at [docs/historical/ORIGINAL-APACHE-LICENSE.txt](docs/historical/ORIGINAL-APACHE-LICENSE.txt). Historical notes and evidence describe earlier candidate checkpoints. The optional RecallForge upstream notice and all dependency licenses remain separate.
+Public source development preview, MIT as approved on 2026-12-28. The original
+proposed Apache-2.0 license text is preserved as a historical record. The
+package remains private (`private: true`); source publication does not authorize
+npm or stable release.
 
-Before this public integration, exact final runtime focused controls passed 27/27 and 6/6. Locked Node 22 and 24 full runs on the prior integrated source returned 140/148 unit and 1/43 integration because the pinned genuine browser was unavailable. The installed offline tarball smoke passed; browser NOT_RUN. Do not interpret this source preview as a verified export/restore implementation on actual browsers. Hosted Windows/Ubuntu, genuine browser integration, independent app feedback, package name and registry release remain pending. Package licensing metadata and documentation changes require renewed package verification.
-
-Hosted follow-up: Ubuntu 22.04 and Windows passed the full native workflow in run 52247555543 (Ubuntu 148/148 unit and 43/43 integration). Ubuntu-latest later failed genuine Chromium sandbox preflight; it is outside the required browser matrix, with a separate manual diagnostic retained. Fresh exact-head verification remains required. No runtime or sandbox settings were relaxed.
-
-Original acceptance follow-up: [exact current hosted CI](https://github.com/lowlevelbtw/RoundTrip/actions/runs/52287580643) passed the supported Ubuntu/Windows tests and actual three-scenario plain-Playwright comparison. [Original Phase A/B evidence review](docs/ORIGINAL_ACCEPTANCE.md) maps the retained requirements and remaining human gates. T33 independent-app execution is verified; genuine feedback remains outstanding. Historical preparation statements above remain scoped to their earlier checkpoints.
-
-Alpha.7 development follow-up: duplicate record/attachment observations no longer suppress additional observed mismatch evidence depending on input order. Historical snapshots, original Phase A/B contract scopes, sandbox and prior test evidence remain preserved. New exact runtime CI is required.
-
-Alpha.8 development follow-up: the already-confirmed non-pristine target is now reported as FAIL without additional inspection, across Phase A and B. The preceding alpha.7 exact native CI [52298194403](https://github.com/lowlevelbtw/RoundTrip/actions/runs/52298194403) passed three jobs, including the installed tarball browser workflow and 153 unit/43 integration tests on Ubuntu. New exact runtime CI is required.
-
-Alpha.9 development follow-up: all common snapshot comparison stages now enforce the post-comparison deadline regardless of the comparison outcome. Already-established mismatch evidence and FAIL survive the added TIMEOUT finding; later operations stop. The preceding alpha.8 exact native CI [52300374730](https://github.com/lowlevelbtw/RoundTrip/actions/runs/52300374730) passed three jobs, including 160 unit/44 integration tests and the installed browser workflow on Ubuntu. New exact runtime CI is required.
+- The original requirements and acceptance gates are mapped in
+  [docs/ORIGINAL_ACCEPTANCE.md](docs/ORIGINAL_ACCEPTANCE.md).
+- The exact pre-consolidation source
+  `e4313e7efbe841620cb778d3008688b9883541e5cd4be481987c9a7500f52488`
+  passed [CI 52457739733](https://github.com/lowlevelbtw/RoundTrip/actions/runs/52457739733)
+  on supported Ubuntu/Windows and the dependency-audit runner, including
+  genuine sandbox-requested Chromium. Latest checkout verification is required
+  for any new commit; this log is immutable prior-source evidence.
+- [T33](evidence/T33-alpha9-2026-12-28/provenance.json) verifies one independent
+  application's declared synthetic recovery contract, not adoption or human
+  feedback. [Synthetic simulations](docs/SIMULATION.md) are supplemental.
+- The active [HANDOFF](HANDOFF.md) and [source inventory](docs/SOURCE_INTEGRITY.md)
+  supersede earlier status summaries. The previous project-state document is
+  [retained unmodified](evidence/historical/alpha9-PROJECT_STATE-before-consolidation.md).
+- G4 working-name/trademark and registry clearance; G5 genuine developer
+  feedback; G6 separate registry and release authorization remain open.
+  `npm publish` is not authorized. Stable release certification is not claimed.
+- SDK runtime code, original independent expected fixtures and preserved earlier
+  evidence are unchanged. The integration fixture adds the missing explicit
+  failed-download negative control.

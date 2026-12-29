@@ -2,6 +2,8 @@
 
 **Public source development preview: v0.1.0-alpha.9.** MIT licensed; not a registry release.
 Registry/trademark clearance and independent release approval are outstanding.
+Read the [current handoff](https://github.com/lowlevelbtw/RoundTrip/blob/main/HANDOFF.md) and [original acceptance map](https://github.com/lowlevelbtw/RoundTrip/blob/main/docs/ORIGINAL_ACCEPTANCE.md).
+For a repository checkout, verify the [source integrity manifest](https://github.com/lowlevelbtw/RoundTrip/blob/main/docs/SOURCE_INTEGRITY.md) before building.
 
 RoundTrip is a local-first recovery-contract SDK (TypeScript ESM and Playwright).
 Seed synthetic data in an isolated application, perform the actual export and

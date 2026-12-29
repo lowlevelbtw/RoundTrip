@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "scope": "Observed historical exact main CI checkpoint and preserved external-app evidence; not the result of later changes",
+  "sourceCommit": "e4313e7efbe841620cb778d3008688b9883541e5cd4be481987c9a7500f52488",
+  "ci": {
+    "run": 52457739733,
+    "url": "https://github.com/lowlevelbtw/RoundTrip/actions/runs/52457739733",
+    "conclusion": "success",
+    "node": "22.24.0",
+    "playwright": "1.66.0",
+    "chromium": "160.0.8195.19",
+    "linux": {
+      "job": 162278949871,
+      "runner": "ubuntu-22.04",
+      "unit": {
+        "passed": 196,
+        "failed": 0,
+        "skipped": 0
+      },
+      "integration": {
+        "passed": 44,
+        "failed": 0,
+        "skipped": 0
+      },
+      "watchdog": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "simulationSmoke": {
+        "generatedCases": 4000,
+        "failures": 0
+      },
+      "repeatRuns": 3,
+      "installedConsumer": "PASS",
+      "originalManifestFiles": 15
+    },
+    "windows": {
+      "job": 162278950084,
+      "unit": {
+        "passed": 195,
+        "failed": 0,
+        "skipped": 1
+      },
+      "integration": {
+        "passed": 43,
+        "failed": 0,
+        "skipped": 1
+      },
+      "watchdog": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 2
+      },
+      "simulationSmoke": {
+        "generatedCases": 4000,
+        "failures": 0
+      },
+      "repeatRuns": 3,
+      "installedConsumer": "PASS"
+    },
+    "dependencyAudit": {
+      "job": 162278950201,
+      "reportedAdvisories": 0,
+      "conclusion": "success"
+    }
+  },
+  "installedTarball": {
+    "files": 81,
+    "bytes": 84707,
+    "sha256": "096c822cba2b73aafba2179f3b2b272803e8a5aeeb2679a56a9b96a406d64806",
+    "artifactId": 18118033606,
+    "install": "PASS",
+    "typecheck": "PASS",
+    "sdkSmoke": "PASS",
+    "browser": "PASS",
+    "cleanup": "OK"
+  },
+  "baseline": {
+    "scope": "one controlled fixture app; authoring footprint and observed execution, not a performance or market claim",
+    "sourceLines": {
+      "baseline": 175,
+      "sdkRunner": 53,
+      "sdkAdapter": 192
+    },
+    "results": [
+      {
+        "mode": "healthy",
+        "baseline": {
+          "exit": 0,
+          "verdict": "PASS",
+          "code": null,
+          "elapsedMs": 1293
+        },
+        "sdk": {
+          "exit": 0,
+          "verdict": "PASS",
+          "requiredCode": null,
+          "elapsedMs": 1391,
+          "environment": {
+            "node": "v22.24.0",
+            "playwright": "1.66.0",
+            "browser": "160.0.8195.19",
+            "platform": "linux"
+          },
+          "stages": [
+            {
+              "name": "validate",
+              "status": "PASS"
+            },
+            {
+              "name": "source-pristine",
+              "status": "PASS"
+            },
+            {
+              "name": "seed",
+              "status": "PASS"
+            },
+            {
+              "name": "source-before",
+              "status": "PASS"
+            },
+            {
+              "name": "export",
+              "status": "PASS"
+            },
+            {
+              "name": "target-pristine",
+              "status": "PASS"
+            },
+            {
+              "name": "import",
+              "status": "PASS"
+            },
+            {
+              "name": "target-after",
+              "status": "PASS"
+            },
+            {
+              "name": "target-reload",
+              "status": "PASS"
+            },
+            {
+              "name": "source-after",
+              "status": "PASS"
+            },
+            {
+              "name": "artifact-integrity",
+              "status": "PASS"
+            },
+            {
+              "name": "cleanup",
+              "status": "PASS"
+            }
+          ]
+        }
+      },
+      {
+        "mode": "drop-record",
+        "baseline": {
+          "exit": 1,
+          "verdict": "FAIL",
+          "code": "RECORDS_DIFFER",
+          "elapsedMs": 1293
+        },
+        "sdk": {
+          "exit": 1,
+          "verdict": "FAIL",
+          "requiredCode": "MISSING_RECORD",
+          "elapsedMs": 1370,
+          "environment": {
+            "node": "v22.24.0",
+            "playwright": "1.66.0",
+            "browser": "160.0.8195.19",
+            "platform": "linux"
+          },
+          "stages": [
+            {
+              "name": "validate",
+              "status": "PASS"
+            },
+            {
+              "name": "source-pristine",
+              "status": "PASS"
+            },
+            {
+              "name": "seed",
+              "status": "PASS"
+            },
+            {
+              "name": "source-before",
+              "status": "PASS"
+            },
+            {
+              "name": "export",
+              "status": "PASS"
+            },
+            {
+              "name": "target-pristine",
+              "status": "PASS"
+            },
+            {
+              "name": "import",
+              "status": "PASS"
+            },
+            {
+              "name": "target-after",
+              "status": "FAIL"
+            },
+            {
+              "name": "target-reload",
+              "status": "FAIL"
+            },
+            {
+              "name": "source-after",
+              "status": "PASS"
+            },
+            {
+              "name": "artifact-integrity",
+              "status": "PASS"
+            },
+            {
+              "name": "cleanup",
+              "status": "PASS"
+            }
+          ]
+        }
+      },
+      {
+        "mode": "corrupt-attachment",
+        "baseline": {
+          "exit": 1,
+          "verdict": "FAIL",
+          "code": "ATTACHMENT_HASH_DIFFERS",
+          "elapsedMs": 1260
+        },
+        "sdk": {
+          "exit": 1,
+          "verdict": "FAIL",
+          "requiredCode": "ATTACHMENT_MISMATCH",
+          "elapsedMs": 1370,
+          "environment": {
+            "node": "v22.24.0",
+            "playwright": "1.66.0",
+            "browser": "160.0.8195.19",
+            "platform": "linux"
+          },
+          "stages": [
+            {
+              "name": "validate",
+              "status": "PASS"
+            },
+            {
+              "name": "source-pristine",
+              "status": "PASS"
+            },
+            {
+              "name": "seed",
+              "status": "PASS"
+            },
+            {
+              "name": "source-before",
+              "status": "PASS"
+            },
+            {
+              "name": "export",
+              "status": "PASS"
+            },
+            {
+              "name": "target-pristine",
+              "status": "PASS"
+            },
+            {
+              "name": "import",
+              "status": "PASS"
+            },
+            {
+              "name": "target-after",
+              "status": "FAIL"
+            },
+            {
+              "name": "target-reload",
+              "status": "FAIL"
+            },
+            {
+              "name": "source-after",
+              "status": "PASS"
+            },
+            {
+              "name": "artifact-integrity",
+              "status": "PASS"
+            },
+            {
+              "name": "cleanup",
+              "status": "PASS"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "independentApp": {
+    "provenance": "T33-alpha9-2026-12-28/provenance.json",
+    "runtimeCommit": "c33e4ce02b5e32ebf24f8db029b0d891791b362186b68af8369863487b9f1bc2",
+    "run": 52324123034,
+    "repeats": 3,
+    "stagesEach": 12,
+    "verdict": "PASS",
+    "findings": 0
+  },
+  "originalHandoff": {
+    "bytes": 24819,
+    "sha256": "7852e124d82ce0b2b9f9c608c6151da9ed4960bab6f55c628020a6c56d467705",
+    "archiveEntries": 16,
+    "CRCVerified": true,
+    "matchingPreservedFiles": 16,
+    "unsafeEntries": 0,
+    "duplicates": 0
+  },
+  "remaining": [
+    "G4 working-name/trademark and registry release clearance",
+    "G5 genuine human developer feedback",
+    "G6 separate release/registry authorization"
+  ],
+  "limitations": "Synthetic, supported platform and declared contract scope only. No production, complete coverage, real-user feedback or stable release claim."
+}
