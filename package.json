@@ -25,6 +25,7 @@
     "scripts/watchdog.mjs",
     "schemas",
     "README.md",
+    "assets/roundtrip-hero.webp",
     "LICENSE",
     "SECURITY.md",
     "CHANGELOG.md",

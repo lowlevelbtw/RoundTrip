@@ -54,7 +54,7 @@ try {
       basename(info.filename) !== info.filename || !Array.isArray(info.files)) throw new Error('PACK_METADATA');
   const paths = new Set(info.files.map(x => x.path));
   const required = [
-    'package.json', 'LICENSE', 'README.md', 'dist/index.js', 'dist/index.d.ts',
+    'package.json', 'LICENSE', 'README.md', 'assets/roundtrip-hero.webp', 'dist/index.js', 'dist/index.d.ts',
     'dist/contract-runner.js', 'dist/contract-runner.d.ts', 'dist/contract-types.d.ts', 'dist/contract-report.js',
     'schemas/recovery-report-v1.json', 'schemas/contract-report-v1.json', 'docs/DEPENDENCIES.md',
     'build/examples/fixture-app/phaseb-adapter.js', 'examples/fixture-app/phaseb-import.mjs',

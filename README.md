@@ -13,7 +13,7 @@
 <p align="center">
   <a href="#quick-start">Get started</a> ·
   <a href="docs/PHASE_B_CONTRACTS.md">Recovery contracts</a> ·
-  <a href="docs/DEVELOPMENT_GUIDE.md">SDK guide</a> ·
+  <a href="https://github.com/lowlevelbtw/RoundTrip/blob/main/docs/DEVELOPMENT_GUIDE.md">SDK guide</a> ·
   <a href="https://github.com/lowlevelbtw/RoundTrip/actions">CI</a>
 </p>
 
@@ -27,7 +27,7 @@ then compares restored state against independently defined synthetic expectation
 
 <a id="see-what-survives-the-round-trip"></a>
 
-In a [recorded test against RecallForge](evidence/T33-alpha9-2026-12-28/recallforge-synthetic-report-1.json),
+In a [recorded test against RecallForge](https://github.com/lowlevelbtw/RoundTrip/blob/main/evidence/T33-alpha9-2026-12-28/recallforge-synthetic-report-1.json),
 the SDK checked 12 recovery stages.
 
 ```text
