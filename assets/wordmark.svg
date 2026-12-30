@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="104" viewBox="0 0 420 104" role="img" aria-labelledby="title">
+  <title id="title">RoundTrip</title>
+  <rect width="420" height="104" rx="16" fill="#123735"/>
+  <g transform="translate(24 18)" stroke="#72dfbd" fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 26C12 14 21 6 34 6h27l-11 11m11-11L50 0M61 35c0 12-9 23-22 23H12l11-11m-11 11 11 9"/>
+    <rect x="24" y="25" width="24" height="17" rx="3" stroke="#ffffff" stroke-width="3.5"/>
+    <path d="m31 33 4 4 7-8" stroke="#ffffff" stroke-width="3"/>
+  </g>
+  <text x="109" y="67" font-family="system-ui, sans-serif" font-size="45" font-weight="650" letter-spacing="-2" fill="#ffffff">RoundTrip</text>
+</svg>
