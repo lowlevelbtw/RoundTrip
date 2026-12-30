@@ -1,22 +1,46 @@
-# RoundTrip
+<p align="center">
+  <img src="assets/roundtrip-hero.webp" alt="An illuminated circle of archival data blocks, with a repaired joint" width="760">
+</p>
 
-**Test the restore, not just the backup.**
+<h1 align="center">RoundTrip</h1>
 
-A local testing SDK for web applications. RoundTrip exercises the real export
-and import interface with Playwright, then compares the restored state against
-independent synthetic expectations.
+<p align="center"><strong>Don't just back up. Prove you can recover.</strong></p>
 
-[Run an example](#quick-start) · [Recovery contracts](docs/PHASE_B_CONTRACTS.md) · [SDK guide](docs/DEVELOPMENT_GUIDE.md)
+<p align="center">
+  A local testing SDK for web applications with export and import workflows.
+</p>
+
+<p align="center">
+  <a href="#quick-start">Get started</a> ·
+  <a href="docs/PHASE_B_CONTRACTS.md">Recovery contracts</a> ·
+  <a href="docs/DEVELOPMENT_GUIDE.md">SDK guide</a> ·
+  <a href="https://github.com/lowlevelbtw/RoundTrip/actions">CI</a>
+</p>
+
+---
+
+A successful export doesn't tell you whether every record will survive a
+restore. RoundTrip drives the real export and import interface with Playwright,
+then compares restored state against independently defined synthetic expectations.
+
+## What survived?
 
 <a id="see-what-survives-the-round-trip"></a>
 
-![Recovery workflow and recorded RecallForge synthetic test: two records and two attachments expected, no findings, PASS.](assets/readme-recovery.svg)
+In a [recorded test against RecallForge](evidence/T33-alpha9-2026-12-28/recallforge-synthetic-report-1.json),
+the SDK checked 12 recovery stages.
 
-The numbers above come from the [saved RecallForge synthetic report](evidence/T33-alpha9-2026-12-28/recallforge-synthetic-report-1.json),
-which covered 12 recovery stages. They describe that test, not the recovery
-guarantees of another application.
+```text
+Verdict        PASS
+Records        2 expected
+Attachments    2 expected
+Findings       0
+Cleanup        OK
+```
 
-[Build and test history](https://github.com/lowlevelbtw/RoundTrip/actions)
+This is the result of one saved synthetic test, not a guarantee about your own
+application. The SDK can also identify missing records, corrupted attachments,
+and incomplete recovery evidence.
 
 ## Quick start
 
