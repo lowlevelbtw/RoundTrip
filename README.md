@@ -1,46 +1,22 @@
-<p align="center">
-  <img src="assets/wordmark.svg" alt="RoundTrip" width="350">
-</p>
+# RoundTrip
 
-<p align="center"><strong>Don't just back up. Prove you can recover.</strong></p>
+**Test the restore, not just the backup.**
 
-<p align="center">
-  <a href="https://github.com/lowlevelbtw/RoundTrip/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/lowlevelbtw/RoundTrip/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-398a77"></a>
-</p>
+A local testing SDK for web applications. RoundTrip exercises the real export
+and import interface with Playwright, then compares the restored state against
+independent synthetic expectations.
 
-<p align="center">
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#what-it-checks">What it checks</a> ·
-  <a href="#documentation">Documentation</a>
-</p>
+[Run an example](#quick-start) · [Recovery contracts](docs/PHASE_B_CONTRACTS.md) · [SDK guide](docs/DEVELOPMENT_GUIDE.md)
 
-RoundTrip is a local recovery-testing SDK for web applications. It drives the
-real export and import UI with Playwright, inspects the restored state and
-compares it with independently specified synthetic expectations.
+<a id="see-what-survives-the-round-trip"></a>
 
-## See what survives the round trip
+![Recovery workflow and recorded RecallForge synthetic test: two records and two attachments expected, no findings, PASS.](assets/readme-recovery.svg)
 
-```mermaid
-flowchart LR
-    A[Seed] --> B[Export]
-    B --> C[Import]
-    C --> D[Inspect]
-    D --> E[Compare]
-```
+The numbers above come from the [saved RecallForge synthetic report](evidence/T33-alpha9-2026-12-28/recallforge-synthetic-report-1.json),
+which covered 12 recovery stages. They describe that test, not the recovery
+guarantees of another application.
 
-In a [recorded synthetic test against RecallForge](evidence/T33-alpha9-2026-12-28/recallforge-synthetic-report-1.json),
-the SDK verified two records and two attachments across all 12 recovery stages.
-
-```text
-Verdict       PASS
-Records       2 expected
-Attachments   2 expected
-Findings      0
-Cleanup       OK
-```
-
-This is a summary of the saved JSON report, not a claim about your own app.
+[Build and test history](https://github.com/lowlevelbtw/RoundTrip/actions)
 
 ## Quick start
 

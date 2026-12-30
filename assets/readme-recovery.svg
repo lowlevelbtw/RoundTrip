@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" viewBox="0 0 760 260" role="img" aria-label="Recorded synthetic recovery test">
+<rect x=".5" y=".5" width="759" height="259" rx="14" fill="#102922" stroke="#27684c"/>
+<g font-family="sans-serif" fill="#c0e9d8"><text x="28" y="38" font-size="20" font-weight="bold">RECOVERY CONTRACT</text><text x="28" y="223" font-size="22">RecallForge · synthetic run</text></g>
+<path d="M90 98H666" stroke="#609d85" stroke-width="4" stroke-dasharray="7 7"/>
+<g fill="#bdeed8" stroke="#102922" stroke-width="8"><circle cx="92" cy="98" r="20"/><circle cx="280" cy="98" r="20"/><circle cx="468" cy="98" r="20"/><circle cx="656" cy="98" r="20"/></g>
+<g font-family="sans-serif" font-size="23" text-anchor="middle" fill="#fff"><text x="92" y="151">Seed</text><text x="280" y="151">Export</text><text x="468" y="151">Restore</text><text x="656" y="151">Inspect</text></g>
+<g font-family="sans-serif"><text x="30" y="190" fill="#a5c7b9" font-size="20">2 records · 2 attachments · 0 findings</text><rect x="593" y="187" width="136" height="43" rx="21" fill="#bdeed8"/><text x="661" y="217" text-anchor="middle" font-size="24" font-weight="bold" fill="#102922">PASS</text></g></svg>
