@@ -6,7 +6,7 @@ and new CLA/DCO policies require separate owner approval.
 
 ## Local workflow
 
-1. Use Node.js 22.24.0 and the lockfile. Follow [the reproducible handoff](https://github.com/lowlevelbtw/RoundTrip/blob/main/HANDOFF.md)
+1. Use Node.js 22.24.0 and the lockfile. Follow [the reproducible handoff](https://github.com/lowlevelbtw/RoundTrip/blob/main/docs/HANDOFF.md)
    and [source integrity guide](https://github.com/lowlevelbtw/RoundTrip/blob/main/docs/SOURCE_INTEGRITY.md).
 2. Run strict typecheck/build, watchdog and consumer-install tests, the
    genuine pinned Chromium preflight, unit tests, the sequential simulation

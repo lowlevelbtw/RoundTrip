@@ -44,7 +44,7 @@ and incomplete recovery evidence.
 
 ## Quick start
 
-Requires Node.js 22 or newer. Build from source; the package is not published.
+You need Node.js 22 or newer.
 
 ```bash
 git clone https://github.com/lowlevelbtw/RoundTrip.git
@@ -55,47 +55,27 @@ npx --no-install playwright install chromium
 npm run example -- healthy
 ```
 
-The bundled fixture also has two deliberate failure modes:
+Try the same example with a deliberately missing record:
 
 ```bash
 npm run example -- drop-record
-npm run example -- corrupt-attachment
 ```
 
-Run each command separately. The intentional failures are expected to exit
-nonzero when verified. A missing browser or incomplete evidence must not count
-as a successful recovery.
+A healthy run returns 0, a confirmed failure returns 1, and incomplete evidence returns 2.
 
 ## What it checks
 
-- Exact record fields and identifiers, including Unicode text and leading zeros.
-- Relationships and attachment bytes against independent expectations.
-- Restored state after a reload, along with the unchanged source state.
-- Explicit malformed-rejection, historical-import and duplicate-import
-  contracts for synthetic fixtures.
+- Records, IDs and relationships
+- Attachment contents
+- Restored data after a reload
+- Explicit import and recovery contracts
 
-| Verdict | Meaning |
-| --- | --- |
-| PASS (0) | The selected recovery contract was satisfied. |
-| FAIL (1) | A confirmed expected outcome failed. |
-| UNVERIFIED (2) | Execution or evidence was incomplete. |
+RoundTrip tests isolated synthetic applications. It does not back up production data.
 
-## Documentation
+## Learn more
 
-- [SDK usage and development](https://github.com/lowlevelbtw/RoundTrip/blob/main/docs/DEVELOPMENT_GUIDE.md)
+- [SDK guide](https://github.com/lowlevelbtw/RoundTrip/blob/main/docs/DEVELOPMENT_GUIDE.md)
 - [Recovery contracts](docs/PHASE_B_CONTRACTS.md)
-- [Source integrity](https://github.com/lowlevelbtw/RoundTrip/blob/main/docs/SOURCE_INTEGRITY.md)
-- [Distribution and consumer tests](docs/DISTRIBUTION.md)
-- [Limitations](docs/LIMITATIONS.md)
+- [Project status](https://github.com/lowlevelbtw/RoundTrip/blob/main/docs/PROJECT_STATE.md) · [Limitations](docs/LIMITATIONS.md)
 
-## Project status
-
-The SDK is available as development source under a working name. Registry
-and trademark clearance, independent feedback and release approval are still
-outstanding. It supports synthetic, isolated local applications, not real
-customer data or production accounts. It is a test tool, not a backup service.
-
-See the [current handoff](https://github.com/lowlevelbtw/RoundTrip/blob/main/HANDOFF.md)
-for exact versions, verification evidence and release gates.
-
-[MIT License](LICENSE).
+Build from source; the SDK is not yet published. [MIT License](LICENSE).

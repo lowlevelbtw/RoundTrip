@@ -36,7 +36,7 @@ and it does not support production accounts, remote backends or real user data.
 name). MIT licensed; not a registry release. Registry/trademark clearance and
 independent release approval are outstanding.
 
-Read the [current handoff](https://github.com/lowlevelbtw/RoundTrip/blob/main/HANDOFF.md)
+Read the [current handoff](https://github.com/lowlevelbtw/RoundTrip/blob/main/docs/HANDOFF.md)
 and [original acceptance map](https://github.com/lowlevelbtw/RoundTrip/blob/main/docs/ORIGINAL_ACCEPTANCE.md).
 For a repository checkout, verify the [source integrity manifest](https://github.com/lowlevelbtw/RoundTrip/blob/main/docs/SOURCE_INTEGRITY.md) before building.
 
